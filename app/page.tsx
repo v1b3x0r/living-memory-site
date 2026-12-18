@@ -22,6 +22,7 @@ export default function Home() {
       <main id="main-content">
         <section className="story-start" aria-labelledby="start-title">
           <h2 id="start-title">How would you like to begin?</h2>
+          <p>A Capsule might hold the history of your home, a family recipe or the know-how behind a business. If someone took over your orchard tomorrow, how would they know when to water the trees? What do you notice that they might miss?</p>
           <div className="story-paths">
             {paths.map(([title, body, action, path]) => (
               <article key={path}>

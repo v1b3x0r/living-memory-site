@@ -40,8 +40,7 @@ export const landing = {
   hero: {
     headline: "Your Private Time Capsule Library",
     support: [
-      "What did your mother sing while she cooked?",
-      "Write down the words you remember, the sound of her voice and why you still hum that tune today.",
+      "Living Memory is an Intergenerational Memory System. It helps you preserve what you know, what you’ve experienced and how you see the world, for yourself and for those who come after you.",
     ],
     cta: "Open a room — free",
     ctaNote: "No signup. No credit card.",
