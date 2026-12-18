@@ -34,17 +34,14 @@ export const landing = {
     // still opens a room here, because this page still mints them. The nav's
     // primary control is now the crossing to the current entrance — founder's
     // call, 2026-09-04: one button, the one in the top-right corner.
-    cta: "Open Launcher",
+    cta: "Open web app",
   },
 
   hero: {
-    // Relocked 2026-08-23 (founder + GPT design round 1): the world is the
-    // thing that persists; people and agents are the ones passing through.
-    headline: "One world. You and your agents come and go.",
+    headline: "Your Private Time Capsule Library",
     support: [
-      "Across models, devices, and apps.",
-      "Tell one agent something today.",
-      "Ask a different one about it tomorrow.",
+      "What did your mother sing while she cooked?",
+      "Write down the words you remember, the sound of her voice and why you still hum that tune today.",
     ],
     cta: "Open a room — free",
     ctaNote: "No signup. No credit card.",
@@ -63,9 +60,9 @@ export const landing = {
       fallback: "If the form doesn't open: claude.ai → Settings → Connectors → Add custom connector.",
     },
     trust: [
-      "One world, many agents",
-      "Private by default",
-      "Open source engine",
+      "Browser journal",
+      "Free",
+      "No account needed",
     ],
   },
 
@@ -317,8 +314,8 @@ export const landing = {
   },
 
   footer: {
-    tagline: "Living Memory — The open engine for shared memory across AI agents.",
-    invariant: "Agents are visitors. Worlds are not models.",
+    tagline: "Living Memory — Your Private Time Capsule Library",
+    invariant: "Keep the story and the reasons behind it.",
     copyright: "© 2026 Living Memory. Open source engine.",
     domain: "lme.viibe.to",
   },

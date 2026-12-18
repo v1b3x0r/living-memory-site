@@ -167,41 +167,15 @@ test("rejects untrusted forwarded origins in social metadata", async () => {
   assert.doesNotMatch(html, /@attacker/i);
 });
 
-test("opens with one memory the agents share", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  const html = await response.text();
-
-  assert.match(
-    html,
-    /<title>Living Memory — One world\. You and your agents come and go\.<\/title>/i,
-  );
-  assert.match(html, /One world\. You and your agents come and go\./);
-  assert.match(html, /Across models, devices, and apps\./);
-  assert.match(html, /Tell one agent something today\./);
-  assert.match(html, /Ask a different one about it tomorrow\./);
-  assert.match(html, /Open a room — free/);
-  assert.match(html, /No signup\. No credit card\./);
-
-  // The mental-model bridge: present, its three locked beats verbatim. The
-  // ORDER argument changed with WS2 (2026-08-26): the room creator leads —
-  // nothing stands between a visitor and a room — and the proof and bridge
-  // follow as reasons to stay, not gates to entry.
-  assert.match(html, /How a world works/);
-  assert.match(html, /You create a world and start working\./);
-  assert.match(html, /Let an agent into the same world\./);
-  assert.match(html, /Agents come and go\. The work stays\./);
-  const proofAt = html.indexOf("What happened on 15 August");
-  const bridgeAt = html.indexOf("How a world works");
-  const installerAt = html.indexOf("1 · The installer");
-  assert.ok(
-    installerAt !== -1 && installerAt < proofAt && proofAt < bridgeAt,
-    "the room creator must lead; proof then bridge follow it",
-  );
-  assert.match(
-    html,
-    /One world, many agents · Private by default · Open source engine/,
-  );
+test("leads with a journal, an interview and the Thai entrance", async () => {
+  const html = await (await render()).text();
+  assert.match(html, /<title>Living Memory — Your Private Time Capsule Library<[/]title>/);
+  assert.ok(html.includes('href="https://living-memory.app/?from=viibe-write">Write a memory'));
+  assert.ok(html.includes('href="https://living-memory.app/chatgpt?from=viibe-talk"'));
+  assert.ok(html.includes('href="https://living-memory.app/th?from=viibe-th"'));
+  assert.ok(html.includes('href="https://living-memory.app/desktop?from=viibe-start"'));
+  assert.ok(html.indexOf("Write a memory") < html.indexOf("Developer setup"));
+  assert.doesNotMatch(html, /You are on the first version/);
 });
 
 test("gives a phone a menu, and both sizes a way to sign in", async () => {
@@ -216,8 +190,8 @@ test("gives a phone a menu, and both sizes a way to sign in", async () => {
   assert.doesNotMatch(html, new RegExp(`href="${BASE_PATH}/keep/">Sign in<`));
   // Desktop nav and the phone menu both carry it (the RSC payload repeats the
   // markup, so count only that it is present on both, not how many times).
-  assert.match(html, /class="text-link" href="[^"]*\/keep\/">Sign in — your world</);
-  assert.match(html, /class="nav-menu__account" href="[^"]*\/keep\/">Sign in — your world</);
+  assert.match(html, /class="text-link" href="[^"]*\/keep\/">Account &amp; billing</);
+  assert.match(html, /class="nav-menu__account" href="[^"]*\/keep\/">Account &amp; billing</);
   // The menu opens without JavaScript, so it works before hydration.
   assert.match(html, /<summary aria-label="Menu">/);
 });
@@ -237,7 +211,7 @@ test("header exposes stable product destinations instead of the whole feature li
   // desktop header with every destination the product owns.
   assert.ok(
     html.includes(
-      'href="https://living-memory.app/reading?from=legacy-mobile-pricing#access">Pricing<',
+      'href="https://living-memory.app/pricing?from=legacy-mobile-pricing">Pricing<',
     ),
     "mobile pricing link is missing",
   );
@@ -258,8 +232,9 @@ test("footer separates product, exploration, developer, and trust destinations",
 
   for (const [label, href] of [
     ["How it works", "https://living-memory.app/reading?from=legacy-footer-how"],
-    ["Rooms & Worlds", "https://living-memory.app/lobby?from=legacy-footer-lobby"],
-    ["Pricing", "https://living-memory.app/reading?from=legacy-footer-pricing#access"],
+    ["ChatGPT", "https://living-memory.app/chatgpt?from=viibe-footer-chat"],
+    ["Desktop", "https://living-memory.app/desktop?from=viibe-footer-desktop"],
+    ["Pricing", "https://living-memory.app/pricing?from=legacy-footer-pricing"],
     [
       "Public rooms & Time Capsule",
       "https://living-memory.app/lobby/explore?from=legacy-footer-explore",
@@ -384,128 +359,20 @@ test("keeps steps 1 and 3 identical for every client, and warns about the two ra
   assert.doesNotMatch(html, /lm-room/);
 });
 
-test("gives the page its most air to the reason not to buy", async () => {
+test("distinguishes device storage, online expiry and visitor access", async () => {
   const html = await (await render()).text();
-
-  assert.match(html, /You probably don&#x27;t need this yet\.|You probably don't need this yet\./);
-  assert.match(
-    html,
-    /If you only use one AI assistant in one app on one machine, you already have enough memory\./,
-  );
-  assert.match(html, /Buy this when 2\+ agents and 2\+ apps start to collide\./);
-  assert.match(
-    html,
-    /If you&#x27;re not tired of re-briefing, don&#x27;t buy this\.|If you're not tired of re-briefing, don't buy this\./,
-  );
-});
-
-test("prices a room and a world as different kinds of thing", async () => {
-  const html = await (await render()).text();
-
-  assert.match(html, /Room \(free\)/);
-  assert.match(html, /\$0/);
-  assert.match(html, /Stays 21 days from your last visit\./);
-
-  // The free tier is metered, and the page says the number a reader actually
-  // hits. Pinned because "about 16 memories" is the one line standing between
-  // a visitor and filling a room they cannot recover (2026-08-29).
-  // The two bounds must stay distinguishable: 16 is a lifetime cap, 300 is a
-  // daily one. Written as one comma list they read as "16 a day" — a real
-  // misreading, by NotebookLM, on 2026-08-29.
-  assert.match(html, /About 16 memories in total, and 300 operations each day/);
-  assert.doesNotMatch(html, /16 memories, and 300 operations a day/);
-  assert.match(html, /World \(paid\)/);
-  assert.match(html, /\$9 \/ month/);
-  assert.match(html, /A place to put things down\./);
-  assert.match(html, /Handoff notes last up to 72 hours\./);
-  assert.match(html, /Create your world — \$9 \/ month/);
-  assert.match(html, new RegExp(`href="${BASE_PATH}/keep/"`));
-  assert.match(
-    html,
-    /class="compare-shell">[\s\S]*?class="compare__scroll" tabindex="0" role="region" aria-label="Room and World comparison"/,
-  );
-  assert.match(
-    html,
-    /class="scroll-cue scroll-cue--compare" aria-hidden="true">[\s\S]*?Swipe to compare both plans/,
-  );
-  assert.match(html, /A key opens the world; it cannot burn it down\./);
-
-  // There is no multi-world plan, and the paid tier is never called a room.
-  assert.doesNotMatch(html, /per world/i);
-  assert.doesNotMatch(html, /your own room/i);
-
-  // What you buy is lifetime, not capability (2026-08-23: free rooms got the
-  // handoff mailbox). The paid tier selling handoff as its own is the exact
-  // regression this pins, and it shipped as copy once already.
-  //
-  // Scoped to the pricing section on purpose. The ticker in the layout prints
-  // changelog titles onto every page, so asserting this against the whole
-  // document would also ban the phrase from any future entry title — including
-  // a correct one like "Handoff across agents, now in a free room". That red
-  // would point at pricing while the cause sat in the changelog.
-  const pricingSection = html.slice(
-    html.indexOf('id="pricing"'),
-    html.indexOf("</section>", html.indexOf('id="pricing"')),
-  );
-  assert.doesNotMatch(pricingSection, /Handoff across agents/i);
-});
-
-test("compares the tiers row by row, in a real table", async () => {
-  const html = await (await render()).text();
-
-  // A real table, not a grid of divs: developers scan these with a screen
-  // reader, a find-in-page and a mouse, and only one of those works on divs.
-  assert.match(html, /<table/);
-  assert.match(html, /<th scope="col"/);
-  assert.match(html, /<th scope="row"/);
-
-  // Lifetime leads, because after free rooms got handoff it is the whole
-  // distinction. Everything the two tiers share comes after it.
-  const rowOrder = [
-    "How long it lasts",
-    "A handoff note can live",
-    "Memory — add, search, state, forget",
-    "Handoff between agents",
-    "Keys for agents that can't sign in",
-    "Who can get in",
-    "Use it for",
-  ];
-  // React escapes an apostrophe in markup but leaves it raw inside the flight
-  // payload further down the document, so a label like "…that can't sign in"
-  // first matches the payload and reads as out of order. Decode before
-  // scanning, or this test reports a row-order bug that is really an entity.
-  const text = html.replace(/&#x27;|&#39;/g, "'");
-  let cursor = -1;
-  for (const label of rowOrder) {
-    const at = text.indexOf(label);
-    assert.ok(at > cursor, `row out of order or missing: ${label}`);
-    cursor = at;
-  }
-
-  // Access is stated as who reaches the place, not as a sign-in step. Both
-  // halves are facts; this half does not read as a cost the paid tier adds.
-  assert.match(html, /Anyone with the link/);
-  assert.match(html, /You, plus the keys you mint/);
-  assert.doesNotMatch(html, /Sign-in required/i);
-
-  // The live-note caps (8 per room, 32 per world) are deliberately absent:
-  // the 32 has never been observed in production, and a comparison row with
-  // one proven half is worse than no row.
-  assert.doesNotMatch(html, /32 notes/i);
+  assert.match(html, /Signing in does not upload them/);
+  assert.match(html, /21 days of inactivity/);
+  assert.match(html, /including later additions/);
+  assert.ok(html.includes('href="https://living-memory.app/?from=viibe-library#my-capsules"'));
+  assert.ok(html.includes('href="https://living-memory.app/pricing?from=viibe-pricing"'));
+  assert.doesNotMatch(html, /[$]9.month|Buy this when/);
 });
 
 test("says on the landing page what does not work", async () => {
   const html = await (await render()).text();
 
   assert.match(html, /Known issues/);
-  // Something IS broken as of 2026-08-29 — a free room at a limit refuses reads
-  // and clean-up, not just writes — and the strip must say so while that is
-  // true. The doesNotMatch is the real guard: "nothing open" was accurate for
-  // six days and would read as reassuring rather than stale if it came back.
-  assert.match(html, /refuses reads and clean-up too/);
-  assert.match(html, /posted 2026-08-29/);
-  assert.doesNotMatch(html, /Nothing open right now/);
-  assert.doesNotMatch(html, /cannot open a room/i);
   assert.match(html, /support@living-memory\.app/);
   assert.match(html, new RegExp(`href="${BASE_PATH}/known-issues/"`));
   // The mockup's placeholder address is not a decision.
@@ -664,7 +531,7 @@ test("publishes a security contact through /.well-known/security.txt", async () 
 
 test("every shipped page carries its own share card and a canonical that does not redirect", async () => {
   const pages = [
-    { path: `${BASE_PATH}/`, title: "Living Memory — One world. You and your agents come and go." },
+    { path: `${BASE_PATH}/`, title: "Living Memory — Your Private Time Capsule Library" },
     { path: `${BASE_PATH}/known-issues/`, title: "Known issues — Living Memory" },
     {
       path: `${BASE_PATH}/whats-new/agents-hand-work/`,

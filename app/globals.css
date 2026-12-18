@@ -3017,3 +3017,13 @@ button.button:disabled {
     flex-direction: column;
   }
 }
+
+.story-start { padding-block: clamp(2rem, 5vw, 5rem); }
+.story-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-block: 2rem; }
+.story-paths article { display: flex; flex-direction: column; align-items: start; padding-top: 1.25rem; border-top: 2px solid var(--water-300); }
+.story-paths a { margin-top: auto; }
+.story-start h3 { font-size: 1.35rem; font-weight: 650; }
+.story-start p { margin: .75rem 0 1.25rem; line-height: 1.7; max-width: 72ch; }
+.story-note { background: var(--water-100); padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1rem; margin-block: 2rem; }
+.story-more { border-top: 1px solid var(--line); }
+.story-more summary { cursor: pointer; padding-block: 1.25rem; font-weight: 600; }

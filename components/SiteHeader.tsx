@@ -26,7 +26,7 @@ const LINKS = [
 ] as const;
 
 const MENU_ONLY = [
-  { label: "Pricing", href: launcherUrl("legacy-mobile-pricing", "/reading#access") },
+  { label: "Pricing", href: launcherUrl("legacy-mobile-pricing", "/pricing") },
   {
     label: "Known issues",
     href: launcherUrl("legacy-mobile-known-issues", "/reading#known-issues"),
@@ -64,7 +64,7 @@ export function SiteHeader() {
             only way back for someone who already pays. The mobile menu has said
             so since it was written; the desktop nav was the one left behind. */}
         <a className="text-link" href={KEEP_PATH}>
-          Sign in — your world
+          Account &amp; billing
         </a>
         {/* The nav's primary control now LEAVES this site. It used to scroll to
             the installer on this page, which the hero's own button already
@@ -92,7 +92,7 @@ export function SiteHeader() {
             </a>
           ))}
           <a className="nav-menu__account" href={KEEP_PATH}>
-            Sign in — your world
+            Account &amp; billing
           </a>
           {/* Same control at the phone breakpoint, so it makes the same
               crossing — on a phone this IS the top-right button. */}
