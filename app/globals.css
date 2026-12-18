@@ -3027,3 +3027,8 @@ button.button:disabled {
 .story-note { background: var(--water-100); padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1rem; margin-block: 2rem; }
 .story-more { border-top: 1px solid var(--line); }
 .story-more summary { cursor: pointer; padding-block: 1.25rem; font-weight: 600; }
+
+.library-faq { padding-bottom: 2rem; }
+.library-faq h2 { margin-bottom: 1rem; }
+.library-faq p { max-width: 72ch; line-height: 1.75; margin: 0 0 1.25rem; }
+.library-faq a { color: var(--ocean-800); text-decoration: underline; text-underline-offset: .2em; }

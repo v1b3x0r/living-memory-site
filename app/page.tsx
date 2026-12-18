@@ -1,3 +1,4 @@
+import { LibraryFAQ } from "../components/LibraryFAQ";
 import { FeedbackBox } from "../components/FeedbackBox";
 import { Hero } from "../components/Hero";
 import { Installer } from "../components/Installer";
@@ -10,7 +11,7 @@ import { launcherUrl } from "../lib/launcher";
 const paths = [
   ["Write in your browser", "Start with one sentence. Save it on this device without an account. Download a memory as text, or export a Capsule backup before clearing site data.", "Open my journal", "/"],
   ["Talk it through", "Ask ChatGPT to interview you one question at a time. Review the draft, then choose what Living Memory saves in an online Capsule.", "Try the interview", "/chatgpt"],
-  ["Keep a local library", "Organize family stories, recipes and decisions on your computer. Use a backup file to move your work between the browser and Desktop.", "Get Desktop Alpha.6", "/desktop"],
+  ["Keep a local library", "Organize family stories, recipes and decisions on your computer. Use a backup file to move your work between the browser and Desktop.", "Get the latest Desktop release", "/desktop"],
 ] as const;
 
 export default function Home() {
@@ -37,8 +38,10 @@ export default function Home() {
             <p>Free online Capsules can expire after about 21 days of inactivity. Keep your own copy of anything irreplaceable. Check <a className="text-link" id="pricing" href={launcherUrl("viibe-pricing", "/pricing")}>current prices and lifetime options</a> before you pay.</p>
             <p>A visitor link lets anyone who holds it read the Capsule and ask Pakkana about its contents, including later additions. Preview it before sharing.</p>
           </aside>
+          <p><a className="text-link" href="#faq">FAQ</a> · <a className="text-link" lang="th" href="#thai-guide">คู่มือภาษาไทย</a></p>
           <p>Need help? <a className="text-link" href={BASE_PATH + "/known-issues/"}>Known issues</a> · <a className="text-link" href="mailto:support@living-memory.app">support@living-memory.app</a></p>
         </section>
+        <LibraryFAQ />
         <details className="story-more">
           <summary>Developer setup · Connect an MCP client</summary>
           <Installer />

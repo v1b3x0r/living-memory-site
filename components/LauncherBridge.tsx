@@ -24,12 +24,11 @@ export function LauncherBridge({ source }: { source: string }) {
   return (
     <aside className="bridge" aria-label="Newer experience">
       <p className="bridge__text">
-        <span className="bridge__tag">Original site</span>
-        You are on the first version of Living Memory. There is a newer one —
-        the Launcher is the current way in.
+        <span className="bridge__tag">Living Memory</span>
+        Start a browser journal or return to your online Capsules.
       </p>
       <a className="bridge__link" href={launcherUrl(source)}>
-        Open the Launcher<span aria-hidden="true"> →</span>
+        Open the web app<span aria-hidden="true"> →</span>
       </a>
     </aside>
   );

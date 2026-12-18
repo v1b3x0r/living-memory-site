@@ -670,3 +670,10 @@ test("policy pages date themselves to their latest substantive change", async ()
     assert.match(html, date, `${path} must carry the date its wording last changed`);
   }
 });
+
+test("answers storage, pricing and visitor questions in both languages", async () => {
+  const html = await (await render()).text();
+  for (const text of ["฿1 per day per Capsule", "วันละ 1 บาทต่อใบ", "Pakkana", 'id="thai-guide"', "original photos", "/th?from=faq-online#my-capsules"]) {
+    assert.ok(html.includes(text), text);
+  }
+});
