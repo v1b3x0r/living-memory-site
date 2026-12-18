@@ -1,5 +1,5 @@
 import { landing } from "../content/landing-copy";
-import { HeroMint } from "./HeroMint";
+import { launcherUrl } from "../lib/launcher";
 import { SiteHeader } from "./SiteHeader";
 import { WorldEnv } from "./WorldEnv";
 
@@ -28,9 +28,11 @@ export function Hero() {
               <span key={line}>{line}</span>
             ))}
           </p>
-          {/* WS2: the CTA mints in place — game start screen, not a scroll
-              link. The installer below is the guide, not the gate. */}
-          <HeroMint />
+          <div className="hero__cta">
+            <a className="button button--secondary" href={launcherUrl("viibe-write")}>Write a memory</a>
+            <a href={launcherUrl("viibe-talk", "/chatgpt")}>Start in ChatGPT →</a>
+            <a href={launcherUrl("viibe-th", "/th")} lang="th">ภาษาไทย →</a>
+          </div>
           <p className="trust-row">{landing.hero.trust.join(" · ")}</p>
         </div>
       </div>

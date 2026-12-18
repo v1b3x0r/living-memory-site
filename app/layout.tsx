@@ -24,30 +24,19 @@ const canonicalHref = canonicalUrl();
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Living Memory Engine",
+  name: "Living Memory",
   alternateName: "LME",
-  applicationCategory: "DeveloperApplication",
+  applicationCategory: "LifestyleApplication",
   operatingSystem: "macOS, Linux, Windows",
   description,
   url: canonicalHref,
-  slogan: "Remember. Understand. Grow.",
-  offers: [
-    {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description:
-        "Free open-source local MCP server (@nature-labs/lme-mcp on npm) and a free hosted trial memory world.",
-    },
-    {
-      "@type": "Offer",
-      price: "9",
-      priceCurrency: "USD",
-      description:
-        "Living Memory — persistent hosted memory world, billed monthly.",
-      url: `${canonicalHref}keep/`,
-    },
-  ],
+  slogan: "Your Private Time Capsule Library",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+    description: "Free local browser journal.",
+  },
   sameAs: [
     "https://github.com/v1b3x0r/living-memory-engine",
     "https://www.npmjs.com/package/@nature-labs/lme-mcp",

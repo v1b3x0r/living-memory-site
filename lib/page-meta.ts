@@ -30,9 +30,9 @@ export const OG_IMAGE_PATH = `${BASE_PATH}/og.jpg`;
 export const OG_IMAGE_ALT =
   "Living Memory — a watercolor world where agents come and go: a person works at a laptop beside a floating globe holding a lighthouse. \"A world that remembers so your work can continue.\"";
 
-export const SITE_TITLE = "Living Memory — One world. You and your agents come and go.";
+export const SITE_TITLE = "Living Memory — Your Private Time Capsule Library";
 export const SITE_DESCRIPTION =
-  "One world you and your AI agents come and go from — across models, devices and apps. Tell one agent something today; ask a different one about it tomorrow.";
+  "Write a memory in your browser, tell a story in ChatGPT or keep a local library on Desktop.";
 
 export interface PageMetaInput {
   /** Path under the base path, e.g. "known-issues". Empty for the landing page. */

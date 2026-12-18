@@ -21,8 +21,9 @@ const COLUMNS = [
     title: "Product",
     links: [
       { label: "How it works", href: launcherUrl("legacy-footer-how", "/reading") },
-      { label: "Rooms & Worlds", href: launcherUrl("legacy-footer-lobby", "/lobby") },
-      { label: "Pricing", href: launcherUrl("legacy-footer-pricing", "/reading#access") },
+      { label: "ChatGPT", href: launcherUrl("viibe-footer-chat", "/chatgpt") },
+      { label: "Desktop", href: launcherUrl("viibe-footer-desktop", "/desktop") },
+      { label: "Pricing", href: launcherUrl("legacy-footer-pricing", "/pricing") },
     ],
   },
   {
@@ -97,7 +98,7 @@ export function SiteFooter() {
               This line is what makes "no banner" different from "no way out":
               quiet, below the fold, and still says which is the current one. */}
           <a className="site-footer__bridge" href={launcherUrl("legacy-footer")}>
-            Newer experience: open the Launcher<span aria-hidden="true"> →</span>
+            Open the web app<span aria-hidden="true"> →</span>
           </a>
           <a
             className="site-footer__social"
