@@ -175,6 +175,8 @@ test("leads with a journal, an interview and the Thai entrance", async () => {
   assert.ok(html.includes('href="https://living-memory.app/th?from=viibe-th"'));
   assert.ok(html.includes('href="https://living-memory.app/desktop?from=viibe-start"'));
   assert.ok(html.indexOf("Write a memory") < html.indexOf("Developer setup"));
+  assert.match(html, /Living Memory is an Intergenerational Memory System/);
+  assert.match(html, /If someone took over your orchard tomorrow/);
   assert.doesNotMatch(html, /You are on the first version/);
 });
 
