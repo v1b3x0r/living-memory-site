@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { BASE_PATH } from "../lib/base-path.ts";
-import { SERVER_NAMES } from "../lib/install-copy.ts";
 
 async function loadWorker() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -152,198 +151,51 @@ test("rejects untrusted forwarded origins in social metadata", async () => {
   assert.doesNotMatch(html, /@attacker/i);
 });
 
-test("leads with a journal, an interview and the Thai entrance", async () => {
+test("both menus offer the same four choices and direct Launcher links", async () => {
   const html = await (await render()).text();
-  assert.match(html, /<title>Living Memory — Your Private Time Capsule Library<[/]title>/);
-  assert.ok(html.includes('href="https://living-memory.app/?from=viibe-write">Write a memory'));
-  assert.ok(html.includes('href="https://living-memory.app/chatgpt?from=viibe-talk"'));
-  assert.ok(html.includes('href="https://living-memory.app/th?from=viibe-th"'));
-  assert.ok(html.includes('href="https://living-memory.app/desktop?from=viibe-start"'));
-  assert.ok(html.indexOf("Write a memory") < html.indexOf("Developer setup"));
-  assert.match(html, /Living Memory is an Intergenerational Memory System/);
-  assert.match(html, /If someone took over your orchard tomorrow/);
-  assert.doesNotMatch(html, /You are on the first version/);
-});
-
-test("gives a phone a menu, and both sizes a way to sign in", async () => {
-  const html = await (await render()).text();
-
-  // A paying visitor could not find the way back in on a phone: the inline nav
-  // wrapped and there was no account entry anywhere.
-  assert.match(html, /<details class="nav-menu">/);
-  // Both sizes now say it. The desktop link used to read a bare "Sign in",
-  // which is the wrong word for the page that is also the account and billing
-  // surface — the only way back for someone who already pays.
-  assert.doesNotMatch(html, new RegExp(`href="${BASE_PATH}/keep/">Sign in<`));
-  // Desktop nav and the phone menu both carry it (the RSC payload repeats the
-  // markup, so count only that it is present on both, not how many times).
-  assert.match(html, /class="text-link" href="[^"]*\/keep\/">Account &amp; billing</);
-  assert.match(html, /class="nav-menu__account" href="[^"]*\/keep\/">Account &amp; billing</);
-  // The menu opens without JavaScript, so it works before hydration.
+  const menus = [...html.matchAll(/<nav [^>]*aria-label="Site"[^>]*>([\s\S]*?)<\/nav>/g)];
+  assert.equal(menus.length, 2);
+  for (const [, menu] of menus) {
+    assert.match(menu, /<details class="using"><summary>Using<\/summary>/);
+    const links = [...menu.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(([,url,label]) => [new URL(url).origin + new URL(url).pathname,label]), [
+      ["https://living-memory.app/pricing","Pricing"],
+      ["https://living-memory.app/about","About"],
+      ["https://living-memory.app/chatgpt","ChatGPT"],
+      ["https://living-memory.app/desktop","Desktop App"],
+      ["https://living-memory.app/","Launch Web App"],
+    ]);
+  }
   assert.match(html, /<summary aria-label="Menu">/);
+  assert.ok(html.includes('href="https://living-memory.app/th?from=viibe-th"'));
+  assert.match(html, /If someone took over your orchard tomorrow/);
+  assert.match(html, /Living Memory is an Intergenerational Memory System/);
+  assert.match(html, /<title>Living Memory — Your Private Time Capsule Library<[/]title>/);
 });
 
-test("header exposes stable product destinations instead of the whole feature list", async () => {
+test("the landing page leaves technical tools and release publishing to Launcher", async () => {
   const html = await (await render()).text();
-
-  for (const [label, href] of [
-    ["How it works", "https://living-memory.app/reading?from=legacy-nav-how"],
-    ["Explore", "https://living-memory.app/lobby/explore?from=legacy-nav-explore"],
-    ["Docs", "https://living-memory.app/setup?from=legacy-nav-docs"],
-  ]) {
-    assert.ok(html.includes(`href="${href}">${label}</`), `${label} link is missing`);
-  }
-
-  // Pricing and known issues remain available on a phone without crowding the
-  // desktop header with every destination the product owns.
-  assert.ok(
-    html.includes(
-      'href="https://living-memory.app/pricing?from=legacy-mobile-pricing">Pricing<',
-    ),
-    "mobile pricing link is missing",
-  );
-  assert.ok(
-    html.includes(
-      'href="https://living-memory.app/reading?from=legacy-mobile-known-issues#known-issues">Known issues<',
-    ),
-    "mobile known-issues link is missing",
-  );
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
+  assert.equal((footer.match(/<a /g) || []).length, 5);
+  assert.ok(footer.includes('living-memory.app/whats-new?from=viibe-footer'));
+  assert.ok(footer.includes(BASE_PATH + '/keep/'));
+  assert.doesNotMatch(html, /Developer setup|Connect an MCP|origin-trial|lobby\/explore|npmjs|SKILL\.md|llms\.txt|class="ticker"|>Docs<|>Explore<|ons_[0-9a-f]+/);
+  const archive = await (await render({}, BASE_PATH + '/whats-new/')).text();
+  assert.match(archive, /August 2026 archive/);
+  assert.ok(archive.includes('living-memory.app/whats-new?from=viibe-archive'));
 });
 
-test("footer separates product, exploration, developer, and trust destinations", async () => {
-  const html = await (await render()).text();
-
-  for (const title of ["Product", "Explore", "Developers", "Trust &amp; company"]) {
-    assert.ok(html.includes(`aria-label="${title}">`), `${title} footer column is missing`);
+test("transaction pages omit public navigation and preserve both sign-in callbacks", async () => {
+  for (const route of ["oauth/login", "oauth/authorize", "keep"]) {
+    const html = await (await render({}, BASE_PATH + "/" + route + "/")).text();
+    assert.doesNotMatch(html, /class="ticker"|viibe-footer|viibe-nav|Continue with GitHub/);
+    if (route === "oauth/authorize") continue;
+    const source = await readFile(new URL("../app/" + route + "/page.tsx", import.meta.url), "utf8");
+    assert.doesNotMatch(source, /github/i);
+    assert.match(source, /oauth\.google\.discovery\.start/);
+    assert.match(source, /magicLinks\.email\.discovery\.send/);
+    assert.match(source, /discovery_oauth/);
   }
-
-  for (const [label, href] of [
-    ["How it works", "https://living-memory.app/reading?from=legacy-footer-how"],
-    ["ChatGPT", "https://living-memory.app/chatgpt?from=viibe-footer-chat"],
-    ["Desktop", "https://living-memory.app/desktop?from=viibe-footer-desktop"],
-    ["Pricing", "https://living-memory.app/pricing?from=legacy-footer-pricing"],
-    [
-      "Public rooms & Time Capsule",
-      "https://living-memory.app/lobby/explore?from=legacy-footer-explore",
-    ],
-    [
-      "Enter a room address",
-      "https://living-memory.app/theatre?from=legacy-footer-theatre",
-    ],
-    ["Guides", "https://living-memory.app/setup?from=legacy-footer-docs"],
-    ["CLI", "https://cli.living-memory.app"],
-    [
-      "Engine on npm",
-      "https://www.npmjs.com/package/@nature-labs/living-memory-engine",
-    ],
-    ["Local MCP on npm", "https://www.npmjs.com/package/@nature-labs/lme-mcp"],
-    [
-      "JavaScript SDK on npm",
-      "https://www.npmjs.com/package/@nature-labs/living-memory-js",
-    ],
-    ["Engine source", "https://github.com/v1b3x0r/living-memory-engine"],
-    ["What's new", "https://living-memory.app/whats-new?from=legacy-footer-whats-new"],
-    [
-      "Known issues",
-      "https://living-memory.app/reading?from=legacy-footer-known-issues#known-issues",
-    ],
-    ["Status", "https://status.viibe.to/living-memory"],
-    ["Security", "https://viibe.to/.well-known/security.txt"],
-  ]) {
-    const renderedLabel = label
-      .replaceAll("&", "&amp;")
-      .replaceAll("'", "&#x27;");
-    assert.ok(
-      html.includes(`href="${href}">${renderedLabel}</`),
-      `${label} link is missing`,
-    );
-  }
-
-  // Privacy, Terms, and Support stay on this site where they are served; the
-  // current Launcher has a consolidated policy document, but this pass is not
-  // allowed to change policy routing.
-  for (const route of ["privacy", "terms", "support"]) {
-    assert.match(html, new RegExp(`href="${BASE_PATH}/${route}/"`));
-  }
-});
-
-test("shows what happened on 15 August without printing a room id", async () => {
-  const html = await (await render()).text();
-
-  assert.match(html, /What happened on 15 August/);
-  // Every row is one event with a real clock time, and each actor is marked as
-  // its own application — that they are different vendors is the whole claim.
-  for (const [time, actor] of [
-    ["00:07", "Cursor"],
-    ["07:01", "Cursor"],
-    ["08:46", "ChatGPT"],
-    ["09:31", "Claude Code"],
-  ]) {
-    assert.match(
-      html,
-      new RegExp(`${time}</time><span class="pill">${actor}</span>`),
-      `${actor} should be a pill on the ${time} row`,
-    );
-  }
-  assert.match(html, /wrote a memory into a room\./);
-  assert.match(html, /read it back, word for word\./);
-  assert.match(html, /nine seconds after a five-word question\./);
-  assert.match(html, /Different vendor, different machine\./);
-  // Nothing on this list that we have not actually run.
-  for (const untested of ["Codex", "Hermes", "OpenClaw"])
-    assert.doesNotMatch(html, new RegExp(`pill">${untested}`), untested);
-  assert.match(html, /You didn&#x27;t copy anything\.|You didn't copy anything\./);
-  assert.match(html, /A session is just a window into it\./);
-  assert.match(html, new RegExp(`href="${BASE_PATH}/whats-new/agents-hand-work/"`));
-});
-
-test("never bakes a room into the markup", async () => {
-  const html = await (await render()).text();
-
-  // A real room id is minted client-side after the click. The only room-shaped
-  // string allowed in the document is the <token> placeholder.
-  assert.doesNotMatch(html, /\/t\/ons_[0-9a-f]+\/mcp/);
-  assert.match(html, /Room URL appears here after you click\./);
-});
-
-test("keeps steps 1 and 3 identical for every client, and warns about the two rails", async () => {
-  const html = await (await render()).text();
-
-  assert.match(html, /1 · The installer|>1<\/span>/);
-  assert.match(html, /Open a room/);
-  assert.match(html, /No signup\. Free, and it stays while you use it\./);
-  assert.match(html, /Now do it again — in a second app/);
-  assert.match(html, /That is the whole product\./);
-  assert.match(
-    html,
-    /First app remembers\. Second app recalls\. Same world\./,
-  );
-  assert.match(html, /Cloud and Local are different worlds\. They do not sync\./);
-  assert.match(
-    html,
-    /Free rooms stay while they&#x27;re used\.|Free rooms stay while they're used\./,
-  );
-  assert.match(
-    html,
-    /Inactive rooms are eventually forgotten, and cannot be migrated to a paid world\./,
-  );
-  // The client chooser uses the complete ARIA tab pattern: one tab stop, arrow
-  // navigation handled by the component, and a real tabpanel element nested
-  // inside the ordered-list item rather than replacing its list semantics.
-  assert.match(html, /class="client-tabs-shell">[\s\S]*?role="tablist" aria-label="MCP client"/);
-  assert.match(html, /class="scroll-cue scroll-cue--clients" aria-hidden="true">[\s\S]*?Swipe for more clients/);
-  assert.match(html, /role="tablist" aria-label="MCP client"/);
-  assert.match(html, /id="tab-chatgpt" aria-selected="true" aria-controls="step-two" tabindex="0"/);
-  assert.match(html, /id="tab-cursor" aria-selected="false" aria-controls="step-two" tabindex="-1"/);
-  assert.match(html, /<li class="step"><div id="step-two" class="step__tabpanel" role="tabpanel" aria-labelledby="tab-chatgpt" tabindex="0"/);
-  // Every client tab is reachable, and each server is named distinctly.
-  for (const tab of ["ChatGPT", "Cursor", "Claude Code", "Any MCP client"])
-    assert.match(html, new RegExp(tab));
-  // The name is the KIND, so a person can extend it into room-library when they
-  // connect a second one. Asserted through the constant rather than the literal:
-  // this test is about the page teaching A name, and install-copy owns which.
-  assert.match(html, new RegExp(SERVER_NAMES.room));
-  assert.doesNotMatch(html, /lm-room/);
 });
 
 test("distinguishes device storage, online expiry and visitor access", async () => {
@@ -356,23 +208,13 @@ test("distinguishes device storage, online expiry and visitor access", async () 
   assert.doesNotMatch(html, /[$]9.month|Buy this when/);
 });
 
-test("says on the landing page what does not work", async () => {
-  const html = await (await render()).text();
-
+test("help separates Capsule storage from World billing", async () => {
+  const html = await (await render({}, BASE_PATH + "/support/")).text();
   assert.match(html, /Known issues/);
   assert.match(html, /support@living-memory\.app/);
-  assert.match(html, new RegExp(`href="${BASE_PATH}/known-issues/"`));
-  // The mockup's placeholder address is not a decision.
-  assert.doesNotMatch(html, /example\.com/);
-  // support@living-memory.app receives through Resend, whose MX sits on the apex
-  // (moved off support@viibe.to on 2026-09-07 so every address a customer meets
-  // for this product is on the product's own domain). Two things changed with it
-  // and both matter to whoever edits this page next: Resend accepts ANY address
-  // on the domain, so a typo no longer bounces — it silently succeeds and lands
-  // somewhere nobody reads. And there is no forwarding webhook yet, so mail
-  // arrives in the Resend inbox rather than a mailbox: printing a second address
-  // here is cheap to do and expensive to notice.
-  assert.doesNotMatch(html, /getsquish\.app/);
+  assert.match(html, /฿1 per day per Capsule/);
+  assert.match(html, /separate World subscription/);
+  assert.ok(html.includes(BASE_PATH + "/keep/"));
 });
 
 test("ships no unshipped promises and no live room id anywhere", async () => {
@@ -399,7 +241,7 @@ test("every internal link in the shipped pages resolves", async () => {
     `${BASE_PATH}/whats-new/agents-hand-work/`,
     `${BASE_PATH}/keep/`,
   ];
-  const targets = new Set();
+  const targets = new Set(routes);
 
   for (const route of routes)
     for (const href of internalLinks(await (await render({}, route)).text()))
@@ -478,7 +320,7 @@ test("a one-tap feedback box sits where people get stuck, and stays quiet on the
   // Unobtrusive opener on the landing: a passer-by sees one quiet line,
   // never the full card.
   const landing = await (await render({}, `${BASE_PATH}/`)).text();
-  assert.match(landing, /Something broke\? Tell us/);
+  assert.ok(landing.includes(BASE_PATH + "/support/"));
   assert.doesNotMatch(landing, /One tap is enough/);
 });
 
@@ -650,7 +492,7 @@ test("llms.txt does not claim it has no limitations while describing one", async
 // Terms changed again on 2026-09-25 (embedding processor → OpenRouter), so it
 // carries that later date instead.
 test("policy pages date themselves to their latest substantive change", async () => {
-  for (const [path, date] of [["terms", /September 25, 2026/], ["support", /August 29, 2026/]]) {
+  for (const [path, date] of [["terms", /December 19, 2026/], ["privacy", /December 19, 2026/], ["support", /December 19, 2026/]]) {
     const html = await (await render({}, `${BASE_PATH}/${path}/`)).text();
     assert.match(html, date, `${path} must carry the date its wording last changed`);
   }
@@ -663,7 +505,7 @@ test("answers storage, pricing and visitor questions in both languages", async (
   }
 });
 
-test("Viibe explains who a Capsule helps and what online storage costs before setup", async () => {
+test("Viibe explains who a Capsule helps and what online storage costs before the FAQ", async () => {
   const html = await (await render()).text();
   assert.match(html, /href="https:\/\/viibe.to\/"/);
   assert.match(html, /href="#thai-guide"/);
@@ -672,6 +514,6 @@ test("Viibe explains who a Capsule helps and what online storage costs before se
   }
   assert.doesNotMatch(html, /Extra time online|add time at|See extension options|เพิ่มเวลาออนไลน์|ต่ออายุแบบจ่ายครั้งเดียว/);
   for (const price of ["Online storage costs ฿1 per day per Capsule", "ฝากเราดูแลแคปซูลออนไลน์ วันละ 1 บาทต่อใบ", "storing one Capsule for 30 days costs ฿30", "ฝาก 1 ใบ 30 วัน จ่าย 30 บาท"]) {
-    assert.ok(html.includes(price) && html.indexOf(price) < html.indexOf("Developer setup"));
+    assert.ok(html.includes(price) && html.indexOf(price) < html.indexOf('id="faq"'));
   }
 });

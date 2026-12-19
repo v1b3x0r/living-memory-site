@@ -9,16 +9,18 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <PolicyPage
-      bridgeSource="privacy"
       eyebrow="DATA PRACTICES"
       title="Privacy policy"
-      updated="September 25, 2026"
+      updated="December 19, 2026"
     >
       <p>
         Living Memory Engine (LME) stores information only when you ask it to remember something
         or use a feature that clearly requires stored memory. Do not submit passwords, one-time
         codes, payment-card data, government identifiers, health records, or other highly sensitive data.
       </p>
+      <h2>Local journals and online Capsules</h2>
+      <p>A browser journal stays in that browser profile, even after sign-out. Signing in does not upload it. Keep exported backups private.</p>
+      <p>Online Capsules can contain notes and photos. Members may see new entries. Saving does not create a visitor link. Anyone who has a visitor link can read the whole Capsule, including original photos and later additions, and ask Pakkana questions. Preview the link before sharing.</p>
       <h2>Data we process</h2>
       <ul>
         <li>Memory text, optional tags and importance, and vector embeddings used for retrieval.</li>

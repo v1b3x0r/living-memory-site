@@ -16,13 +16,8 @@ import { useEffect, useRef, useState } from "react";
 import { useStytchB2BClient, useStytchMemberSession } from "@stytch/react/b2b";
 import { BASE_PATH } from "../../../lib/base-path";
 import { AuthAvatar } from "../../../components/AuthAvatar";
-import { FeedbackBox } from "../../../components/FeedbackBox";
 import { LmeMark } from "../../../components/LmeMark";
-import {
-  GitHubMark,
-  GoogleMark,
-  type OAuthProvider,
-} from "../../../components/ProviderMarks";
+import { GoogleMark } from "../../../components/ProviderMarks";
 import { initTelemetry, track } from "../../../lib/telemetry";
 import { agentIdLoginConfig, startAgentIdLogin, completeAgentIdLogin, cleanAgentIdCallback, agentIdFailureDiagnostic } from "../../../lib/agentid-login";
 import {
@@ -140,7 +135,7 @@ export default function OAuthLoginPage() {
   }, [isInitialized, session]);
 
   // Discovery redirect: ?stytch_token_type=discovery&token=... (magic link)
-  // or ?stytch_token_type=discovery_oauth&token=... (Google/GitHub). Both land
+  // or ?stytch_token_type=discovery_oauth&token=... (Google). Both land
   // on the same discovered-organizations shape, so everything after the
   // authenticate call is shared.
   useEffect(() => {
@@ -239,18 +234,18 @@ export default function OAuthLoginPage() {
 
   // Redirects to the provider; on success Stytch sends the browser back to
   // this page with a discovery_oauth token (same redirect as magic links).
-  async function startOAuth(provider: OAuthProvider) {
+  async function startGoogle() {
     // A second start in this tab can replace the provider state while the
     // browser is still following the first redirect.
     if (oauthStartPending.current) return;
     oauthStartPending.current = true;
     setPhase("redirecting");
-    track("signup_started", { surface: "oauth", method: provider });
+    track("signup_started", { surface: "oauth", method: "google" });
     try {
-      await stytch.oauth[provider].discovery.start({
+      await stytch.oauth.google.discovery.start({
         discovery_redirect_url: `${window.location.origin}${loginPathForPendingReturn()}`,
         // Google otherwise reuses its current account without offering a switch.
-        ...(provider === "google" ? { provider_params: { prompt: "select_account" } } : {}),
+        provider_params: { prompt: "select_account" },
       });
     } catch (e) {
       oauthStartPending.current = false;
@@ -297,13 +292,9 @@ export default function OAuthLoginPage() {
                   Continue with AgentID
                 </button>
               )}
-              <button className="button button--secondary" disabled={phase !== "form"} onClick={() => startOAuth("google")}>
+              <button className="button button--secondary" disabled={phase !== "form"} onClick={startGoogle}>
                 <GoogleMark />
                 Continue with Google
-              </button>
-              <button className="button button--secondary" disabled={phase !== "form"} onClick={() => startOAuth("github")}>
-                <GitHubMark />
-                Continue with GitHub
               </button>
             </div>
             <p className="auth-divider">or</p>
@@ -400,11 +391,7 @@ export default function OAuthLoginPage() {
           </p>
         )}
 
-          <p className="auth-footnote">
-            <a href={`${BASE_PATH}/privacy`}>Privacy</a> · <a href={`${BASE_PATH}/terms`}>Terms</a>
-          </p>
         </div>
-        <FeedbackBox variant="link" />
       </div>
     </main>
   );

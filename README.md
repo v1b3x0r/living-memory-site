@@ -1,11 +1,8 @@
 # living-memory-site
 
-The website for **Living Memory** — a shared memory service for AI agents,
-live at [viibe.to/living-memory](https://viibe.to/living-memory).
+[Viibe](https://viibe.to/living-memory/) introduces the journal, offline copies and online Capsule storage. The [Launcher](https://living-memory.app/) owns the web app, pricing, About, ChatGPT and Desktop guides and current announcements.
 
-The homepage is the room creator: press one button (or, with WebMCP, ask the
-AI you already use) and you get a free shared room any MCP client can join —
-ChatGPT, Claude, Codex, Cursor, and friends — with no signup in between.
+The Viibe Worker also serves the existing World subscription page, OAuth consent and login paths, archived releases and machine-readable resources. The WebMCP room creator and installer UI have been retired. See components/rooftop/README.md for the time-aware skyline and Blocky.
 
 ## Provenance
 
@@ -15,7 +12,7 @@ backend (the MCP server the site talks to) remains private; this repository
 is the complete source of the public website.
 
 **WebMCP integration** (`create_free_room` and everything referencing
-`document.modelContext`) is new work created during the WebMCP Challenge
+`document.modelContext`) was created during the WebMCP Challenge
 hackathon period (2026-08-25 → 2026-09-03). Everything else — the landing
 page, the installer guide, the room-minting UI — predates the hackathon.
 

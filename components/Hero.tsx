@@ -17,7 +17,6 @@ export function Hero() {
           </p>
           <div className="hero__cta">
             <a className="button button--secondary" href={launcherUrl("viibe-write")}>Write a memory</a>
-            <a href={launcherUrl("viibe-talk", "/chatgpt")}>Start in ChatGPT →</a>
             <a href="#thai-guide" lang="th">อ่านภาษาไทย →</a>
           </div>
           <p className="trust-row">{landing.hero.trust.join(" · ")}</p>

@@ -8,8 +8,6 @@ import {
   SITE_TITLE,
   canonicalUrl,
 } from "../lib/page-meta";
-import { NewsTicker } from "../components/NewsTicker";
-import { SiteFooter } from "../components/SiteFooter";
 import { Telemetry } from "../components/Telemetry";
 import "./globals.css";
 
@@ -37,10 +35,6 @@ const jsonLd = {
     priceCurrency: "USD",
     description: "Free local browser journal.",
   },
-  sameAs: [
-    "https://github.com/v1b3x0r/living-memory-engine",
-    "https://www.npmjs.com/package/@nature-labs/lme-mcp",
-  ],
 };
 
 function metadataOrigin(requestHeaders: Headers): string | undefined {
@@ -73,12 +67,10 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: `${BASE_PATH}/site.webmanifest`,
     icons: {
       icon: [
-        { url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" },
-        { url: `${BASE_PATH}/favicon-32x32.png`, type: "image/png", sizes: "32x32" },
-        { url: `${BASE_PATH}/favicon-96x96.png`, type: "image/png", sizes: "96x96" },
+        { url: `${BASE_PATH}/brand/cubic-v1/icon-32.png`, type: "image/png", sizes: "32x32" },
+        { url: `${BASE_PATH}/brand/cubic-v1/icon-48.png`, type: "image/png", sizes: "48x48" },
       ],
-      shortcut: `${BASE_PATH}/favicon.webp`,
-      apple: `${BASE_PATH}/apple-touch-icon.png`,
+      apple: `${BASE_PATH}/brand/cubic-v1/icon-180.png`,
     },
     openGraph: {
       title,
@@ -111,20 +103,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {/* WebMCP origin trial for https://viibe.to (Chrome 149–156, expires
-            2026-11-17) — public by design; React 19 hoists it into <head>. */}
-        <meta
-          httpEquiv="origin-trial"
-          content="ApZbpnToxDOfVTXluGA8LOYr8qUZHqO/NGyy87eWjd0GyVOFipaiNqFY61vqhD03TGR7VXf7J/yU4rVPHx22IQUAAABIeyJvcmlnaW4iOiJodHRwczovL3ZpaWJlLnRvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE3OTQ4NzM2MDB9"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Telemetry />
-        <NewsTicker />
         {children}
-        <SiteFooter />
       </body>
     </html>
   );

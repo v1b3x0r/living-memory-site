@@ -7,7 +7,7 @@ export function LibraryFAQ() {
       <h2 id="faq-heading">Frequently asked questions</h2>
       <details className="story-more">
         <summary>What does online storage cost? Can I keep my journal for free?</summary>
-        <p>You can keep your journal on your own device for free. If you want us to store a Capsule online, pay ฿1 per day per Capsule in one payment for the period you choose. Free online Capsules may expire after about 21 days of inactivity. Open <a href={launcherUrl("faq-library", "/#my-capsules")}>My Capsules</a> to check your storage dates and options. An existing World subscription is managed under Account &amp; billing.</p>
+        <p>You can keep your journal on your own device for free. If you want us to store a Capsule online, pay ฿1 per day per Capsule in one payment for the period you choose. Free online Capsules may expire after about 21 days of inactivity. Open <a href={launcherUrl("faq-library", "/#my-capsules")}>My Capsules</a> to check your storage dates and options. An existing World subscription is managed under World billing.</p>
       </details>
       <details className="story-more">
         <summary>How do I keep a copy or change computers?</summary>
@@ -15,7 +15,7 @@ export function LibraryFAQ() {
       </details>
       <details className="story-more">
         <summary>Who can read my stories? How do I use Pakkana?</summary>
-        <p>Anyone using the same browser profile can read local entries, even after sign-out. Saving online creates no visitor link. Existing members may see new entries. If someone sends you a visitor link, open it to read and ask Pakkana questions without ChatGPT. Anyone with that link can view the entire Capsule, original photos and future additions. Visitors cannot edit. <a href={BASE_PATH + "/privacy/"}>Read the hosted service privacy policy</a>.</p>
+        <p>Anyone using the same browser profile can read local entries, even after sign-out. Saving online creates no visitor link. Existing members may see new entries. If someone sends you a visitor link, open it to read and ask Pakkana questions without ChatGPT. Anyone with that link can view the entire Capsule, including later additions and original photos. Visitors cannot edit. <a href={BASE_PATH + "/privacy/"}>Read the hosted service privacy policy</a>.</p>
       </details>
       <details className="story-more" lang="th">
         <summary>เริ่มใช้งานและคำถามที่พบบ่อยภาษาไทย</summary>
