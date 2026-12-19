@@ -1,5 +1,6 @@
 import { LibraryFAQ } from "../components/LibraryFAQ";
 import { FeedbackBox } from "../components/FeedbackBox";
+import { Rooftop } from "../components/rooftop/Rooftop";
 import { Hero } from "../components/Hero";
 import { Installer } from "../components/Installer";
 import { Telemetry } from "../components/Telemetry";
@@ -19,6 +20,7 @@ export default function Home() {
     <>
       <Telemetry event="landing_view" />
       <WebMcpTools />
+      <Rooftop />
       <Hero />
       <main id="main-content">
         <section className="story-start" aria-labelledby="start-title">

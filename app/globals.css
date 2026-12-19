@@ -427,146 +427,43 @@ main {
 
 /* ══ Hero ══════════════════════════════════════════════════════════════════ */
 
-/* Reskin round 1b (founder-approved STRUCTURAL): the hero is a full-bleed
-   shell OUTSIDE the constrained <main> column. Two layers:
-     full-bleed  — the world-scene environment (.hero__bg) spanning the band
-     constrained — .hero__inner, the same `--page` column everything below
-                   uses, holding the overlaid header and the copy
-   The copy lands on the paper fade the asset was drawn with. */
 .hero {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  margin-block: 0.75rem;
-  overflow: clip;
+  background: linear-gradient(var(--roof-paper, #e6f1fa), transparent);
 }
-
-/* PAPER WASH AS LIGHTING (design ruling, round 2 polish): text contrast is
-   solved locally with translucent paper washes, never by giving a section an
-   opaque background — where the page must be read the world is washed
-   lighter, where it need not be read the world shows in full.
-
-   The nav's wash: a top gradient scrim, not a navbar background — the
-   watercolor fades where the navigation lives. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 8.5rem;
-  background: linear-gradient(
-    180deg,
-    rgba(7, 31, 54, 0.7),
-    rgba(7, 31, 54, 0)
-  );
-  pointer-events: none;
-}
-
-/* Gemini pass (A158): the night scene used to hit the first white panel as a
-   hard cut. The vignette lets the hero close itself — dark settles at the
-   bottom edge, and the scroll into the paper panels reads as a scene change
-   instead of a snap. */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: clamp(4rem, 9vw, 8rem);
-  background: linear-gradient(180deg, transparent, rgba(7, 31, 54, 0.55));
-  pointer-events: none;
-}
-
 .hero__inner {
-  position: relative;
-  z-index: 1;
   width: var(--page);
   margin: 0 auto;
   padding-top: clamp(1rem, 2vw, 1.6rem);
-  padding-bottom: clamp(2.5rem, 6vw, 5rem);
 }
-
-/* ══ Hero world environment ═══════════════════════════════════════════════
-   The world belongs to the Hero band. It is clipped to the section so the
-   notice above and paper sections below never inherit its dark tint. */
-
-.world-env {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.world-env__scene {
-  position: absolute;
-  mix-blend-mode: multiply;
-}
-
-/* One <img>, two dressings: wide styling by default, tall under 900px —
-   the same breakpoint the <picture> swaps crops at. */
-
-/* Wide crop fills the Hero; the mask softens the left edge where copy sits. */
-.world-env__scene {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  /* The table scene (WS2, 2026-08-26) is painted edge to edge. Founder call:
-     the copy's ground is a DARK tint (.world-env__tint), not a paper wash —
-     this site is a night scene, and washing it light fought the whole page.
-     The mask keeps only a whisper so the hard image edge never shows. */
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0, #000 18%);
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0, #000 18%);
-}
-
-/* The dark tint the hero copy sits on — deep ocean fading into the scene. */
-.world-env__tint {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    rgba(7, 31, 54, 0.88) 0,
-    rgba(7, 31, 54, 0.62) 34%,
-    rgba(7, 31, 54, 0.18) 58%,
-    transparent 74%
-  );
-}
-
-
-
 .hero__copy {
   display: grid;
-  gap: 1.35rem;
-  justify-items: start;
-  max-width: 40rem;
-  padding-block: clamp(2rem, 5vw, 4.5rem);
-  color: var(--paper);
+  gap: 1.25rem;
+  justify-items: center;
+  max-width: 50rem;
+  margin: auto;
+  padding-block: clamp(1rem, 3vw, 3rem);
+  text-align: center;
 }
-
-.hero__copy h1 {
-  color: var(--paper);
-  text-shadow: 0 2px 22px rgba(7, 31, 54, 0.55);
-}
-
+.hero__copy h1 { text-wrap: balance; }
 .hero__support {
-  display: grid;
-  gap: 0.28rem;
+  max-width: 58ch;
   margin: 0;
-  color: var(--water-200);
-  /* Gemini pass (A156): the arches behind can run bright — the shadow is the
-     local overlay, cheaper than a blur and invisible where it isn't needed. */
-  text-shadow: 0 1px 14px rgba(7, 31, 54, 0.85), 0 0 2px rgba(7, 31, 54, 0.6);
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
-  line-height: 1.55;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
 }
-
 .hero__cta {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 1.1rem;
-  flex-wrap: wrap;
-  margin: 0;
 }
-
+.hero__cta .button--secondary {
+  background: #294da7;
+  color: white;
+  box-shadow: 0 4px #152955;
+}
+.hero__cta .button--secondary:hover { background: #203c83; }
 .hero__cta-note {
   color: var(--water-300);
   font-size: 0.88rem;
@@ -696,41 +593,6 @@ main {
   font-size: 0.84rem;
   font-weight: 550;
 }
-
-/* On the hero's dark tint (WS2), everything that reads goes light — the
-   header overlays the night scene, not paper. Scoped to the hero: the same
-   components keep their paper colors everywhere else. */
-.hero .lme-mark__wordmark {
-  color: var(--paper);
-}
-
-.hero .site-nav .text-link {
-  color: var(--water-200);
-  /* Gemini pass (A157): thin white over the bright arch loses hierarchy. */
-  font-weight: 700;
-  text-shadow: 0 1px 10px rgba(7, 31, 54, 0.75);
-}
-
-.hero .nav-menu > summary {
-  border-color: var(--line-on-dark);
-}
-
-.hero .nav-menu__bars,
-.hero .nav-menu__bars::before,
-.hero .nav-menu__bars::after {
-  background: var(--water-100);
-}
-
-.hero .trust-row {
-  color: var(--water-300);
-}
-
-/* The primary button sits on a dark scene here — give it a lit edge so it
-   doesn't dissolve into the night. */
-.hero .button--primary {
-  border-color: var(--line-on-dark);
-}
-
 
 /* ══ What happened on 15 August ════════════════════════════════════════════ */
 
@@ -1564,60 +1426,6 @@ main {
   .happened__grid,
   .pricing__grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* On a phone the tall crop takes over: scene at the bottom of the
-     viewport, and the hero copy sits at the top, on the paper half the
-     asset was drawn with. The hero reserves a full viewport so the
-     entrance is the whole world, not a strip of it. */
-  .world-env__scene {
-    object-fit: cover;
-    object-position: center bottom;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .hero {
-    min-height: 100svh;
-  }
-
-  .hero__copy {
-    padding-block: 1rem 1.5rem;
-  }
-
-  /* Game onboarding (founder call, WS2 night 2): the tall table scene is
-     night edge to edge like the wide one, so the phone hero goes CENTERED
-     light-on-dark — full screen, one button, readable, not poetic. The tint
-     turns vertical: darkest where the copy sits, the scene breathes below. */
-  .world-env__tint {
-    background: linear-gradient(
-      180deg,
-      rgba(7, 31, 54, 0.82) 0,
-      rgba(7, 31, 54, 0.6) 42%,
-      rgba(7, 31, 54, 0.3) 64%,
-      transparent 84%
-    );
-  }
-
-  /* Founder call: the action lives where the thumb lives. The hero is a
-     full-screen column — headline breathes at the top, and everything from
-     the button down sits at the BOTTOM edge of the section. */
-  .hero__inner {
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
-  }
-
-  .hero__copy {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: center;
-    margin-inline: auto;
-    width: 100%;
-    padding-bottom: max(1.6rem, env(safe-area-inset-bottom));
   }
 
   .hero-mint {

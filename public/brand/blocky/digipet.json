@@ -1,0 +1,61 @@
+{
+  "frame": {
+    "w": 48,
+    "h": 48
+  },
+  "baseline": 44,
+  "columns": 6,
+  "palette": [
+    "#14233b",
+    "#5268d8",
+    "#2e43ad",
+    "#e9f1fc",
+    "#ffffff",
+    "#9bb6f6"
+  ],
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "turn": {
+      "row": 2,
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "wave": {
+      "row": 3,
+      "frames": 3,
+      "fps": 8,
+      "loop": false
+    },
+    "hop": {
+      "row": 4,
+      "frames": 4,
+      "fps": 10,
+      "loop": false
+    },
+    "sit": {
+      "row": 5,
+      "frames": 2,
+      "fps": 4,
+      "loop": true
+    },
+    "sleep": {
+      "row": 6,
+      "frames": 2,
+      "fps": 3,
+      "loop": true
+    }
+  },
+  "provenance": "Extracted original imagegen artwork; exterior removal, nearest-neighbor scaling, palette normalization. No geometry redraw."
+}

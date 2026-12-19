@@ -63,31 +63,16 @@ test("renders public privacy, terms, and support routes", async () => {
   assert.match(support, /support@living-memory\.app/);
 });
 
-test("ships the world scene as a direct compressed hero asset", async () => {
-  const pageHtml = await (await render()).text();
-  const art = await readFile(
-    new URL("../public/brand/lme-world-table.webp", import.meta.url),
-  );
-
-  assert.match(
-    pageHtml,
-    new RegExp(`src="${BASE_PATH}/brand/lme-world-table\\.webp"`),
-  );
-  assert.doesNotMatch(pageHtml, /_next\/image[^"]*lme-world/);
-  // 250 KB, not the old 150: the table scene is dense watercolor edge to edge
-  // (the old asset was ~40% flat paper and compressed accordingly). Phones
-  // still load the 97 KB tall crop, not this.
-  assert.ok(art.byteLength < 250_000, "hero art should stay below 250 KB");
-});
-
-test("bounds and covers the hero scene instead of tinting the whole page", async () => {
+test("the landing rooftop replaces the table art and keeps the Blocky atlas small", async () => {
   const html = await (await render()).text();
-  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-
-  assert.match(html, /class="hero"[\s\S]*?class="world-env"[\s\S]*?class="hero__inner"/);
-  assert.match(css, /\.world-env\s*\{[\s\S]*?position:\s*absolute;/);
-  assert.match(css, /\.world-env__scene\s*\{[\s\S]*?object-fit:\s*cover;/);
-  assert.match(css, /\.hero\s*\{[\s\S]*?overflow:\s*clip;/);
+  assert.match(html, /class="rooftop" data-sky="dusk"/);
+  assert.match(html, /class="digipet-track"/);
+  assert.doesNotMatch(html, /lme-world-table|world-env/);
+  const png = await readFile(new URL("../public/brand/blocky/digipet.png", import.meta.url));
+  assert.ok(png.length < 16_384);
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [288, 336]);
+  const keep = await (await render({}, BASE_PATH + "/keep/")).text();
+  assert.doesNotMatch(keep, /class="rooftop"/);
 });
 
 test("keeps the worker image optimizer compatible with Next image URLs", async () => {
