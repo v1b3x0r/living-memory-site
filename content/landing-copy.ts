@@ -4,11 +4,11 @@ export const landing = {
   hero: {
     headline: "Your Private Time Capsule Library",
     support: [
-      "Living Memory is an Intergenerational Memory System. It helps you preserve what you know, what you’ve experienced and how you see the world, for yourself and for those who come after you.",
+      "A meal you enjoyed today. A family recipe. Something you learned the hard way.",
+      "Keep it for yourself or pass it on to someone you care about.",
     ],
     trust: [
-      "Browser journal",
-      "Free",
+      "Free in your browser",
       "No account needed",
     ],
   },

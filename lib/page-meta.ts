@@ -24,11 +24,10 @@ export function canonicalUrl(path = ""): string {
 }
 
 /** The share card, and the words that go with it. One image for the whole site. */
-export const OG_IMAGE_PATH = `${BASE_PATH}/og.jpg`;
-
-/** Describes only what is drawn on og.jpg — same rule as every other meta string. */
+export const OG_IMAGE_PATH = `${BASE_PATH}/og-living-memory-devices-20261219.jpg`;
+export const OG_IMAGE_SIZE = { width: 1536, height: 802 } as const;
 export const OG_IMAGE_ALT =
-  "Living Memory — a watercolor world where agents come and go: a person works at a laptop beside a floating globe holding a lighthouse. \"A world that remembers so your work can continue.\"";
+  "Pixel art showing Living Memory across a pager, desktop computer, TV, phone and e-reader.";
 
 export const SITE_TITLE = "Living Memory — Your Private Time Capsule Library";
 export const SITE_DESCRIPTION =
@@ -62,7 +61,7 @@ export function pageMeta({ path, title, description }: PageMetaInput) {
       locale: "en_US",
       url,
       siteName: "Living Memory",
-      images: [{ url: image, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
+      images: [{ url: image, ...OG_IMAGE_SIZE, alt: OG_IMAGE_ALT }],
     },
     twitter: {
       card: "summary_large_image" as const,

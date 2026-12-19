@@ -30,6 +30,16 @@ export function Rooftop() {
     };
   }, []);
 
+  // Match the browser chrome to the CSS sky, including after a clock change.
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) return;
+    const previous = meta.content;
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--sky-top").trim();
+    if (color) meta.content = color;
+    return () => { meta.content = previous; };
+  }, [sky]);
+
   useEffect(() => {
     if (!track.current || paused) return;
     const pet = mountDigipet(track.current, {

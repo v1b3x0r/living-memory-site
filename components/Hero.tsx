@@ -8,11 +8,10 @@ export function Hero() {
       <div className="hero__inner">
         <SiteHeader />
         <div className="hero__copy">
-          <a className="viibe-home" href="https://viibe.to/">← Viibe</a>
           <h1 id="hero-title">{landing.hero.headline}</h1>
           <p className="hero__support">
             {landing.hero.support.map((line) => (
-              <span key={line}>{line}</span>
+              <span key={line}>{line} </span>
             ))}
           </p>
           <div className="hero__cta">
@@ -20,6 +19,7 @@ export function Hero() {
             <a href="#thai-guide" lang="th">อ่านภาษาไทย →</a>
           </div>
           <p className="trust-row">{landing.hero.trust.join(" · ")}</p>
+          <p className="hero__privacy">Anyone using this browser profile can read your local journal, even after sign-out.</p>
         </div>
       </div>
     </section>

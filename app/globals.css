@@ -368,14 +368,22 @@ main {
 }
 .hero__copy {
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
   justify-items: center;
   max-width: 50rem;
   margin: auto;
-  padding-block: clamp(1rem, 3vw, 3rem);
+  padding-block: .75rem 1.5rem;
   text-align: center;
 }
-.hero__copy h1 { text-wrap: balance; }
+.hero .site-header { padding-bottom: clamp(1rem, 2.5vw, 2rem); }
+.hero__copy h1 { text-wrap: balance; font-size: clamp(2rem, 9vw, 4rem); }
+.hero__support span { display: block; text-wrap: balance; }
+.hero__privacy { margin: -.5rem 0 0; max-width: 62ch; font-size: .875rem; text-wrap: balance; }
+@media (max-width: 360px) {
+  .hero__copy { gap: .8rem; }
+  .hero__cta { gap: .65rem; }
+  .hero__cta .button { padding-inline: .65rem; }
+}
 .hero__support {
   max-width: 58ch;
   margin: 0;
@@ -1340,16 +1348,16 @@ button.button:disabled {
   color: var(--ink);
 }
 
-.story-start { padding-block: clamp(2rem, 5vw, 5rem); }
+.story-start { padding-block: clamp(1.5rem, 3vw, 2.75rem); }
 .story-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-block: 2rem; }
 .story-paths article { display: flex; flex-direction: column; align-items: start; padding-top: 1.25rem; border-top: 2px solid var(--water-300); }
-#thai-guide { display: none; scroll-margin-top: 4rem; }
+#thai-guide { display: none; scroll-margin-top: 1rem; }
 #thai-guide:target, main:has(#thai-help:target) #thai-guide { display: block; margin-bottom: 3rem; font-size: 1.2rem; }
 #thai-guide ul { list-style: disc; padding-inline-start: 1.4em; }
 #thai-guide li { margin-block: .65rem; line-height: 1.7; }
 #thai-guide h2 { line-height: 1.4; text-wrap: balance; }
-#thai-help, .story-start h2 { scroll-margin-top: 4rem; }
-.viibe-home { color: inherit; text-decoration: underline; text-underline-offset: .25em; }
+#thai-help, .story-start h2 { scroll-margin-top: 1rem; }
+.story-start blockquote { max-width: 55ch; border-left: 3px solid var(--ocean-800); padding-left: 1rem; font-size: 1.25rem; line-height: 1.6; }
 .story-start h3 { font-size: 1.35rem; font-weight: 650; }
 .story-start p { margin: .75rem 0 1.25rem; line-height: 1.7; max-width: 72ch; }
 .story-note { background: var(--water-100); padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1rem; margin-block: 2rem; }

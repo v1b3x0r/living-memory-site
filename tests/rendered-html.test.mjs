@@ -130,13 +130,13 @@ test("derives absolute social image URLs from the request host", async () => {
   assert.match(
     html,
     new RegExp(
-      `property="og:image"[^>]+https://preview\\.example\\.test${BASE_PATH}/og\\.jpg`,
+      `property="og:image"[^>]+https://preview\\.example\\.test${BASE_PATH}/og-living-memory-devices-20261219\\.jpg`,
     ),
   );
   assert.match(
     html,
     new RegExp(
-      `name="twitter:image"[^>]+https://preview\\.example\\.test${BASE_PATH}/og\\.jpg`,
+      `name="twitter:image"[^>]+https://preview\\.example\\.test${BASE_PATH}/og-living-memory-devices-20261219\\.jpg`,
     ),
   );
 });
@@ -176,7 +176,8 @@ test("both menus offer the same four choices and direct Launcher links", async (
 test("the landing page leaves technical tools and release publishing to Launcher", async () => {
   const html = await (await render()).text();
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
-  assert.equal((footer.match(/<a /g) || []).length, 5);
+  assert.equal((footer.match(/<a /g) || []).length, 6);
+  assert.ok(footer.includes('href="https://viibe.to/"'));
   assert.ok(footer.includes('living-memory.app/whats-new?from=viibe-footer'));
   assert.ok(footer.includes(BASE_PATH + '/keep/'));
   assert.doesNotMatch(html, /Developer setup|Connect an MCP|origin-trial|lobby\/explore|npmjs|SKILL\.md|llms\.txt|class="ticker"|>Docs<|>Explore<|ons_[0-9a-f]+/);
@@ -200,6 +201,10 @@ test("transaction pages omit public navigation and preserve both sign-in callbac
 
 test("distinguishes device storage, online expiry and visitor access", async () => {
   const html = await (await render()).text();
+  assert.match(html, /A meal you enjoyed today/);
+  assert.match(html, /Anyone using this browser profile/);
+  assert.match(html, /มีเรื่องไหนที่อยากจำไว้/);
+  assert.match(html, /ใครก็ตามที่มีลิงก์/);
   assert.match(html, /Signing in does not upload them/);
   assert.match(html, /21 days of inactivity/);
   assert.match(html, /including later additions/);
@@ -383,7 +388,12 @@ test("every shipped page carries its own share card and a canonical that does no
     // the landing card, so /known-issues advertised the landing page instead.
     assert.equal(meta("og:title"), page.title, `og:title on ${page.path}`);
     assert.ok((meta("og:description") ?? "").length > 40, `og:description on ${page.path}`);
-    assert.match(meta("og:image") ?? "", /\/og\.jpg$/, `og:image on ${page.path}`);
+    assert.match(meta("og:image") ?? "", /\/og-living-memory-devices-20261219\.jpg$/, `og:image on ${page.path}`);
+    assert.equal(meta("og:image:width"), "1536");
+    assert.equal(meta("og:image:height"), "802");
+    assert.match(meta("og:image:alt") ?? "", /Pixel art showing Living Memory/);
+    assert.equal(html.match(/name="twitter:image" content="([^"]+)"/)?.[1], meta("og:image"));
+    assert.equal(html.match(/name="twitter:image:alt" content="([^"]+)"/)?.[1], meta("og:image:alt"));
     assert.match(html, /name="twitter:card" content="summary_large_image"/);
 
     // Canonical and og:url are the frozen URL every registry hardcodes: one

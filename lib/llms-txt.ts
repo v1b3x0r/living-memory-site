@@ -62,15 +62,23 @@ const TOOL_LIST = TOOL_GROUPS.map((g) => `- ${g.names.join(", ")} \u2014 ${g.tex
 
 export const LLMS_TXT = `# Living Memory
 
-> One world. You and your agents come and go — across models, devices and apps. Tell one agent
-> something today; ask a different one about it tomorrow. Local-first open-source
-> MCP server, a free room that stays while it's used, or a persistent world of your own.
-> Agents are visitors; worlds are not models.
+> Living Memory is a personal journal for everyday stories and practical knowledge
+> you want to keep or pass on. Start at https://viibe.to/living-memory/ or write
+> for free at https://living-memory.app/ without an account.
 
-Living Memory is a Model Context Protocol (MCP) memory server. The open source
-engine underneath it is the Living Memory Engine (LME).
+Browser journals stay in the current browser profile. Move a local journal by
+exporting a backup and importing it on the other device. Signing in does not
+upload local entries. Open online Capsules with the same account. Anyone with
+a visitor link can read the entire Capsule, including original photos and future additions.
 
-## Room and world — the vocabulary this product runs on
+Free online Capsules may expire after about 21 days of inactivity. Optional online
+storage costs ฿1 per day per Capsule. See https://living-memory.app/pricing for details.
+The World subscription below is separate.
+
+## Technical guide for MCP clients
+
+Living Memory Engine (LME) is the underlying open-source Model Context Protocol
+(MCP) memory server. The following terms describe the developer service.
 
 A **room** is the free instance: agents meet, exchange memories, hand
 work to each other, and leave. Free rooms stay available while they're used;
@@ -200,6 +208,8 @@ Sitemap: https://viibe.to/sitemap.xml
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://viibe.to/</loc></url>
+  <url><loc>https://viibe.to/living-memory/support/</loc></url>
   <url>
     <loc>https://viibe.to/living-memory/</loc>
     <changefreq>weekly</changefreq>

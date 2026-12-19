@@ -6,8 +6,7 @@
 	--ground: calc(var(--px) * 2);
 	--c-stone: #6d7d9b;
 	--c-mortar: #4a5977;
-	/* Sky, top to bottom, and the one colour the body above the roof must match. */
-	--sky-top: #3a4f86;
+	/* The sky and the exposed page canvas share --sky-top. */
 	--sky-bottom: #8fb0dc;
 	--c-star: #e7effc;
 	--cloud-alpha: 0.55;
@@ -25,13 +24,11 @@
 	background: linear-gradient(var(--sky-top), var(--sky-bottom));
 }
 .rooftop[data-sky='day'] {
-	--sky-top: #6f9ad6;
 	--sky-bottom: #c5daf3;
 	--c-star: transparent;
 	--cloud-alpha: 0.85;
 }
 .rooftop[data-sky='night'] {
-	--sky-top: #080f17;
 	--sky-bottom: #2f4373;
 	--cloud-alpha: 0.12;
 }
@@ -456,7 +453,7 @@
 /* 48px logical cell. Feet occupy row 43; bottom 4px are transparent. */
 .digipet-track {
 	position: absolute;
-	inset: 0 10%;
+	inset: 0 10% var(--ground);
 	pointer-events: none;
 	z-index: 2;
 	overflow: visible;
@@ -505,12 +502,19 @@
 	}
 }
 
-/* Wide skyline and small screens share a single, stable strip. */
+html:has(.rooftop) {
+  --sky-top: #3a4f86;
+  --roof-height: clamp(90px, 10vw, 100px);
+  background-color: var(--sky-top);
+  scroll-padding-top: var(--roof-height);
+}
+html:has(.rooftop[data-sky="day"]) { --sky-top: #6f9ad6; }
+html:has(.rooftop[data-sky="night"]) { --sky-top: #080f17; }
 .rooftop {
   position: sticky;
   top: 0;
   z-index: 8;
-  height: clamp(90px, 10vw, 144px);
+  height: var(--roof-height);
   overflow: hidden;
   isolation: isolate;
 }
@@ -558,9 +562,9 @@
   .rooftop { --px: 3px; }
 }
 @media (max-height: 480px) {
-  .rooftop { position: relative; height: 80px; }
+  html:has(.rooftop) { --roof-height: 80px; scroll-padding-top: 0; }
+  .rooftop { position: relative; }
 }
-html:has(.rooftop) { scroll-padding-top: clamp(90px, 10vw, 144px); }
 body:has(.rooftop[data-sky="dusk"]) { --roof-paper: #ffe1c8; }
 body:has(.rooftop[data-sky="night"]) {
   --roof-paper: #182e50;
@@ -593,8 +597,7 @@ body:has(.rooftop[data-sky="night"]) .site-footer {
   --muted: #c3d3eb;
 }
 @media (min-width: 1000px) {
-  .rooftop .digipet-facing, .rooftop .resting {
-    scale: 2;
-    transform-origin: 50% calc(100% - 4px);
-  }
+  html:has(.rooftop) { --roof-height: 68px; }
+  .rooftop { --px: 3px; }
+  .rooftop .orb { width: 24px; }
 }
