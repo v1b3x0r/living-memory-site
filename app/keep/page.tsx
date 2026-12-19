@@ -10,7 +10,7 @@
 //   - ?purchased=1 renders a truthful activation-pending state — the query
 //     string is never treated as proof of entitlement (the server gate stays
 //     the only authority).
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   useStytchB2BClient,
   useStytchMember,
@@ -29,11 +29,7 @@ import { LmeMark } from "../../components/LmeMark";
 import { AuthAvatar } from "../../components/AuthAvatar";
 import { DeleteWorld } from "../../components/DeleteWorld";
 import { fetchWorldStatus, type Billing, type WorldStatus } from "../../lib/world-status";
-import {
-  GitHubMark,
-  GoogleMark,
-  type OAuthProvider,
-} from "../../components/ProviderMarks";
+import { GoogleMark } from "../../components/ProviderMarks";
 import { identify, track } from "../../lib/telemetry";
 
 const SESSION_MINUTES = 60;
@@ -53,11 +49,11 @@ function PlanSummary() {
   return (
     <aside className="keep-plan" aria-labelledby="keep-plan-title">
       <p className="eyebrow" id="keep-plan-title">
-        LIVING MEMORY · $9/MONTH
+        WORLD SUBSCRIPTION · US$9/MONTH
       </p>
       <ul>
         <li>A persistent memory world tied to your email</li>
-        <li>Six memory tools + a private handoff bus between your agents</li>
+        <li>This subscription is separate from online Capsule storage.</li>
         <li>Recurring monthly billing · cancel anytime — access runs to the end
           of the paid period</li>
       </ul>
@@ -224,7 +220,7 @@ export default function KeepPage() {
   }, []);
 
   // Sign-in redirect back to /keep: magic link (?stytch_token_type=discovery)
-  // or Google/GitHub (?stytch_token_type=discovery_oauth) — one shared path
+  // or Google (?stytch_token_type=discovery_oauth) — one shared path
   // after authenticate, same as /oauth/login.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -266,13 +262,19 @@ export default function KeepPage() {
 
   // Redirects to the provider; Stytch sends the browser back here with a
   // discovery_oauth token (same redirect target as the magic link).
-  async function startOAuth(provider: OAuthProvider) {
-    track("signup_started", { surface: "keep", method: provider });
+  const startingGoogle = useRef(false);
+  async function startGoogle() {
+    if (startingGoogle.current || phase !== "form") return;
+    startingGoogle.current = true;
+    setPhase("authenticating");
+    track("signup_started", { surface: "keep", method: "google" });
     try {
-      await stytch.oauth[provider].discovery.start({
+      await stytch.oauth.google.discovery.start({
         discovery_redirect_url: `${window.location.origin}${BASE_PATH}/keep`,
+        provider_params: { prompt: "select_account" },
       });
     } catch (e) {
+      startingGoogle.current = false;
       setError(e instanceof Error ? e.message : String(e));
       setPhase("error");
     }
@@ -350,7 +352,7 @@ export default function KeepPage() {
         <LmeMark href={BASE_PATH} />
         <div className="policy-header__side">
           <a className="text-link" href={BASE_PATH}>
-            Back to LME
+            Back to Living Memory
           </a>
           <AuthAvatar />
         </div>
@@ -361,8 +363,8 @@ export default function KeepPage() {
             noise above the only line that matters — the address. */}
         {!purchased && (
           <>
-            <p className="eyebrow">A WORLD THAT STAYS</p>
-            <h1>Living Memory</h1>
+            <p className="eyebrow">LIVING MEMORY</p>
+            <h1>World billing</h1>
           </>
         )}
 
@@ -492,8 +494,7 @@ export default function KeepPage() {
           <>
             <PlanSummary />
             <p className="keep-lede">
-              Sign in with the same email you used to connect your AI client, so
-              the subscription lands on the memory you already have.
+              Use the email linked to your World to manage billing or cancel your subscription.
             </p>
 
             {(phase === "form" || phase === "sending") && (
@@ -502,18 +503,11 @@ export default function KeepPage() {
                   <button
                     className="button button--secondary"
                     type="button"
-                    onClick={() => startOAuth("google")}
+                    disabled={phase !== "form"}
+                    onClick={startGoogle}
                   >
                     <GoogleMark />
                     Continue with Google
-                  </button>
-                  <button
-                    className="button button--secondary"
-                    type="button"
-                    onClick={() => startOAuth("github")}
-                  >
-                    <GitHubMark />
-                    Continue with GitHub
                   </button>
                 </div>
                 <p className="auth-divider">or</p>
@@ -584,11 +578,6 @@ export default function KeepPage() {
           </>
         )}
 
-        <p className="keep-legal">
-          <a href={`${BASE_PATH}/privacy`}>Privacy</a> ·{" "}
-          <a href={`${BASE_PATH}/terms`}>Terms</a> ·{" "}
-          <a href={`${BASE_PATH}/support`}>Support</a>
-        </p>
       </article>
     </main>
   );

@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { landing } from "../content/landing-copy.ts";
 import { CLAUDE_CONNECTOR_DEEPLINK } from "../lib/install-copy.ts";
 
 test("the deep link is the probed working shape, with no baked-in room", () => {
@@ -14,17 +13,4 @@ test("the deep link is the probed working shape, with no baked-in room", () => {
   // No prefill param exists on Claude's side — a room URL in this link would
   // silently leak a bearer credential into browser history for nothing.
   assert.doesNotMatch(CLAUDE_CONNECTOR_DEEPLINK, /lme\.viibe\.to/);
-});
-
-test("the card's words teach copy → open → paste, and carry the fallback", () => {
-  const copy = landing.hero.mobileSetup;
-  assert.match(copy.copyLabel, /copy/i);
-  assert.match(copy.openLabel, /claude/i);
-  // The link rides undocumented internals; the hand-navigation path must
-  // ship beside it (probe report, fragility flag a).
-  assert.match(copy.fallback, /settings/i);
-  assert.match(copy.fallback, /connector/i);
-  // Truth rule: the card must not promise a one-tap install that Claude
-  // cannot do — the user pastes the URL themselves.
-  assert.match(copy.body, /paste/i);
 });

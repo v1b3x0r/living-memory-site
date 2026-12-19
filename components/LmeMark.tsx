@@ -7,10 +7,10 @@ export function LmeMark({ href = "#main-content" }: { href?: string }) {
     <a className="lme-mark" href={href} aria-label={`${siteCopy.brand.name} home`}>
       <Image
         className="lme-mark__icon"
-        src={`${BASE_PATH}/favicon.webp`}
+        src={`${BASE_PATH}/brand/cubic-v1/icon-48.png`}
         alt=""
-        width={128}
-        height={128}
+        width={48}
+        height={48}
         priority
         unoptimized
       />

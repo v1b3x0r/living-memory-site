@@ -15,7 +15,6 @@ import {
 import { requestedScopes } from "../../../lib/oauth-scope";
 import { BASE_PATH } from "../../../lib/base-path";
 import { AuthAvatar } from "../../../components/AuthAvatar";
-import { FeedbackBox } from "../../../components/FeedbackBox";
 import { LmeMark } from "../../../components/LmeMark";
 
 import { initTelemetry } from "../../../lib/telemetry";
@@ -173,7 +172,6 @@ export default function OAuthAuthorizePage() {
 
           {status === "error" && <p className="auth-error">Authorization failed: {error}</p>}
         </div>
-        <FeedbackBox variant="link" />
       </div>
     </main>
   );

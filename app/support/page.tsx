@@ -1,3 +1,4 @@
+import { KEEP_PATH } from "../../lib/install-copy";
 import type { Metadata } from "next";
 import { FeedbackBox } from "../../components/FeedbackBox";
 import { PolicyPage } from "../../components/PolicyPage";
@@ -10,10 +11,9 @@ export const metadata: Metadata = {
 export default function SupportPage() {
   return (
     <PolicyPage
-      bridgeSource="support"
       eyebrow="HUMAN SUPPORT"
       title="Support"
-      updated="August 29, 2026"
+      updated="December 19, 2026"
     >
       <p>
         Email <a href="mailto:support@living-memory.app">support@living-memory.app</a> for hosted access,
@@ -22,18 +22,16 @@ export default function SupportPage() {
         time of the problem and the client you used. Never email an API key, password, one-time code,
         or full memory token.
       </p>
-      <h2>Self-service checks</h2>
-      <ul>
-        <li>Use the memory state tool to inspect counts and recent stored memories.</li>
-        <li>Use a long, distinctive phrase with the forget tool to limit accidental broad deletion.</li>
-        <li>An expired One Night Memory URL returns HTTP 410 and cannot be restored.</li>
-        <li>For local OSS issues, include the package version and sanitized error output.</li>
-      </ul>
-      <h2 id="billing">Billing, cancellation, and refunds</h2>
+      <h2>Finding your stories</h2>
+      <p>For a local journal, return to the browser profile where you wrote it. For online Capsules, sign in with the same Living Memory account. If you used GitHub, try your account email. Contact support if you cannot find your library.</p>
+      <p><a href="https://living-memory.app/reading#known-issues">Known issues</a> · <a href="https://viibe.to/.well-known/security.txt">Security contact</a></p>
+      <h2>Capsule storage</h2>
+      <p>Keep a local copy for free. Online storage starts free. You can pay once for a chosen period at ฿1 per day per Capsule. Check your dates in <a href="https://living-memory.app/#my-capsules">My Capsules</a>.</p>
+      <h2 id="billing">World billing, cancellation, and refunds</h2>
       <ul>
         <li>
-          Living Memory is US$9/month, billed through RevenueCat Web Billing with Stripe. Sign in
-          and use <strong>Manage or cancel subscription</strong> under Billing on your account page —
+          The separate World subscription is US$9/month, billed through RevenueCat Web Billing with Stripe. Sign in
+          and use <strong>Manage or cancel subscription</strong> under Billing on your <a href={KEEP_PATH}>World account page</a> —
           receipts, card changes, and cancellation are all there. The link in your RevenueCat receipt
           email opens the same page.
         </li>
@@ -44,12 +42,6 @@ export default function SupportPage() {
         <li>Refund requests are reviewed case by case; include the approximate purchase time.</li>
         <li>We aim to answer billing email within 2 business days.</li>
       </ul>
-      <h2>Open-source issues</h2>
-      <p>
-        Reproducible local-server bugs may also be filed on the
-        {" "}<a href="https://github.com/v1b3x0r/living-memory-engine/issues">GitHub issue tracker</a>.
-        Do not include private memory content or secrets in a public issue.
-      </p>
       <h2 id="feedback">Report a problem in one tap</h2>
       <FeedbackBox />
     </PolicyPage>
