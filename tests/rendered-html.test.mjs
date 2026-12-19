@@ -678,14 +678,15 @@ test("answers storage, pricing and visitor questions in both languages", async (
   }
 });
 
-test("Viibe explains who a Capsule helps and what extra time costs before setup", async () => {
+test("Viibe explains who a Capsule helps and what online storage costs before setup", async () => {
   const html = await (await render()).text();
   assert.match(html, /href="https:\/\/viibe.to\/"/);
   assert.match(html, /href="#thai-guide"/);
   for (const prompt of ["Before you retire", "When you sell your business", "In the family kitchen", "ก่อนเกษียณ", "ขายกิจการ", "กวนจนได้ที่"]) {
     assert.ok(html.includes(prompt), prompt);
   }
-  for (const price of ["30 days for one Capsule costs ฿30", "30 วัน 30 บาท"]) {
+  assert.doesNotMatch(html, /Extra time online|add time at|See extension options|เพิ่มเวลาออนไลน์|ต่ออายุแบบจ่ายครั้งเดียว/);
+  for (const price of ["Online storage costs ฿1 per day per Capsule", "ฝากเราดูแลแคปซูลออนไลน์ วันละ 1 บาทต่อใบ", "storing one Capsule for 30 days costs ฿30", "ฝาก 1 ใบ 30 วัน จ่าย 30 บาท"]) {
     assert.ok(html.includes(price) && html.indexOf(price) < html.indexOf("Developer setup"));
   }
 });

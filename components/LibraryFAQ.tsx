@@ -6,8 +6,8 @@ export function LibraryFAQ() {
     <section id="faq" className="library-faq" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently asked questions</h2>
       <details className="story-more">
-        <summary>What does Remote cost? Does my journal expire?</summary>
-        <p>The browser journal and Desktop store local copies. The online time limit applies to Remote Capsules. A free online Capsule may expire after about 21 inactive days. You can add time with a one-time payment of ฿1 per day per Capsule. Open <a href={launcherUrl("faq-library", "/#my-capsules")}>My Capsules</a> to check the date and available extensions. An existing World subscription is managed under Account &amp; billing.</p>
+        <summary>What does online storage cost? Can I keep my journal for free?</summary>
+        <p>You can keep your journal on your own device for free. If you want us to store a Capsule online, pay ฿1 per day per Capsule in one payment for the period you choose. Free online Capsules may expire after about 21 days of inactivity. Open <a href={launcherUrl("faq-library", "/#my-capsules")}>My Capsules</a> to check your storage dates and options. An existing World subscription is managed under Account &amp; billing.</p>
       </details>
       <details className="story-more">
         <summary>How do I keep a copy or change computers?</summary>
@@ -22,7 +22,7 @@ export function LibraryFAQ() {
         <p id="thai-help">Living Memory คือระบบส่งต่อความทรงจำระหว่างรุ่น ช่วยให้คุณเก็บความรู้ ประสบการณ์ และวิธีที่คุณมองโลกไว้ให้ตัวเองและคนรุ่นต่อไป</p>
         <p><a href={launcherUrl("faq-write", "/th")}>เขียนในเบราว์เซอร์</a> ได้โดยไม่ต้องสมัคร เปิดเรื่องที่เขียนเพื่อดาวน์โหลดไฟล์ข้อความ หรือส่งออกแคปซูลหลักเป็นไฟล์ JSON เพื่อนำเข้าใน <a href={launcherUrl("faq-desktop", "/th/desktop")}>Desktop</a> ข้อมูลในเครื่องยังอ่านได้จากโปรไฟล์เบราว์เซอร์เดิมแม้ออกจากระบบ</p>
         <p>ถ้าอยากเล่าทีละคำถาม ให้เปิด <a href={launcherUrl("faq-talk", "/th/chatgpt")}>คู่มือ ChatGPT</a> แล้วใช้บัญชี Living Memory เดิมเพื่อเปิด <a href={launcherUrl("faq-online", "/th#my-capsules")}>คลังออนไลน์</a> แยกจากสมุดในเครื่อง ไม่มีการซิงก์อัตโนมัติ</p>
-        <p>แคปซูลออนไลน์ฟรีอาจหมดอายุเมื่อไม่ได้ใช้งานประมาณ 21 วัน <a href={launcherUrl("faq-price", "/th/pricing")}>ต่ออายุแบบจ่ายครั้งเดียว</a> วันละ 1 บาทต่อใบ ควรเก็บสำเนาเรื่องสำคัญไว้เองด้วย</p>
+        <p>เก็บบันทึกในเครื่องได้ฟรี หากต้องการ<a href={launcherUrl("faq-price", "/th/pricing")}>ฝากเราดูแลแคปซูลออนไลน์</a> ค่าบริการวันละ 1 บาทต่อใบ จ่ายครั้งเดียวตามช่วงเวลาที่เลือก แคปซูลออนไลน์แบบฟรีอาจหมดอายุเมื่อไม่ได้ใช้งานประมาณ 21 วัน ไฟล์สำรองจากเบราว์เซอร์ไม่รวมแคปซูลออนไลน์</p>
         <p>การบันทึกไม่ได้สร้างลิงก์แชร์ ผู้ที่ได้รับลิงก์เยี่ยมชมเปิดอ่านทั้งแคปซูล ดูรูปต้นฉบับและข้อมูลที่เพิ่มภายหลัง รวมถึงถามผักคะน้า (Pakkana) ได้โดยไม่ต้องมีบัญชี ChatGPT แต่แก้ไขไม่ได้ <a href={BASE_PATH + "/privacy/"}>นโยบายความเป็นส่วนตัว (อังกฤษ)</a></p>
       </details>
     </section>
