@@ -3,25 +3,29 @@
 import { useEffect, useRef } from "react";
 import { launcherUrl } from "../lib/launcher";
 import { LmeMark } from "./LmeMark";
+import type { Language } from "../content/landing-copy";
 
-function Links() {
+function Links({ lang }: { lang: Language }) {
+  const th = lang === "th";
+  const url = (path: string) => launcherUrl("viibe-nav", (th ? "/th" : "") + path);
   return (
     <>
-      <a href={launcherUrl("viibe-nav", "/pricing")}>Pricing</a>
-      <a href={launcherUrl("viibe-nav", "/about")}>About</a>
+      <a href={url("/pricing")}>{th ? "ราคา" : "Pricing"}</a>
+      <a href={url("/about")}>{th ? "เกี่ยวกับเรา" : "About"}</a>
       <details className="using">
-        <summary>Using</summary>
+        <summary>{th ? "วิธีใช้" : "Using"}</summary>
         <div className="using-links">
-          <a href={launcherUrl("viibe-nav", "/chatgpt")}>ChatGPT</a>
-          <a href={launcherUrl("viibe-nav", "/desktop")}>Desktop App</a>
+          <a href={url("/chatgpt")}>ChatGPT</a>
+          <a href={url("/desktop")}>Desktop App</a>
         </div>
       </details>
-      <a className="button button--primary" href={launcherUrl("viibe-nav")}>Launch Web App</a>
+      <a className="button button--primary" href={url("")}>{th ? "เปิดเว็บแอป" : "Launch Web App"}</a>
     </>
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ lang }: { lang: Language }) {
+  const th = lang === "th";
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
     const root = header.current!;
@@ -31,7 +35,7 @@ export function SiteHeader() {
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || !root.contains(event.target as Node)) return;
       const menu = (event.target as Element).closest<HTMLDetailsElement>("details[open]");
       if (menu) {
         menu.open = false;
@@ -50,11 +54,14 @@ export function SiteHeader() {
 
   return (
     <header className="site-header" ref={header}>
-      <LmeMark href="#main-content" />
-      <nav className="site-nav" aria-label="Site"><Links /></nav>
+      <LmeMark href={th ? "#thai-guide" : "#main-content"} />
+      <a className="lang-switch" lang={th ? "en" : "th"} href={th ? "#main-content" : "#thai-guide"}>
+        {th ? "English" : "ภาษาไทย"}
+      </a>
+      <nav className="site-nav" aria-label={th ? "เมนูเว็บไซต์" : "Site"}><Links lang={lang} /></nav>
       <details className="nav-menu">
-        <summary aria-label="Menu"><span className="nav-menu__bars" aria-hidden="true" /></summary>
-        <nav className="nav-menu__panel" aria-label="Site"><Links /></nav>
+        <summary aria-label={th ? "เมนู" : "Menu"}><span className="nav-menu__bars" aria-hidden="true" /></summary>
+        <nav className="nav-menu__panel" aria-label={th ? "เมนูเว็บไซต์" : "Site"}><Links lang={lang} /></nav>
       </details>
     </header>
   );

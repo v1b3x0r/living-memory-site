@@ -1,0 +1,213 @@
+@font-face {
+  font-family: Kalam;
+  src: url("/living-memory/shop/kalam.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+body:has(.shop) { background: #131329; color: #fff4dd; }
+.shop {
+  --chalk: #fff4dd;
+  --gold: #ffce78;
+  --violet: #6540ab;
+  --hand: Kalam, cursive;
+  width: 100%;
+  padding: 0;
+  display: block;
+  overflow: visible;
+}
+.shop a:focus-visible, .shop summary:focus-visible, .shop + footer a:focus-visible {
+  outline: 3px solid #ffce78;
+  outline-offset: 4px;
+}
+.shop h1, .shop h2, .shop h3 { color: inherit; }
+.shop :is(h1,h2,h3):lang(en) { font-family: var(--hand); font-weight: 700; letter-spacing: -.025em; }
+#thai-guide { display: block; }
+.shop-language[lang="th"],
+.shop:has(:is(#thai-guide,#thai-help):target) [lang="en"].shop-language { display: none; }
+.shop:has(:is(#thai-guide,#thai-help):target) .shop-language[lang="th"] { display: block; }
+
+
+.shop .site-header {
+  position: relative;
+  padding: .75rem 4vw;
+  gap: 1.4rem;
+  background: #17152d;
+  --ocean-950: var(--chalk);
+  --ocean-800: var(--violet);
+}
+.shop-language { position: relative; }
+.shop .lme-mark { margin-right: auto; }
+.shop .lme-mark__wordmark { letter-spacing: .12em; }
+.shop .lang-switch { color: var(--gold); display: grid; place-items: center; min-height: 44px; text-decoration: none; }
+.shop .site-nav .button { border: 2px solid #d4baff; box-shadow: 0 3px #30165e; padding: .5rem 1rem; }
+.shop :is(.nav-menu__panel, .using-links) { --ocean-950: #191733; background: #fff4dd; }
+.shop .nav-menu[open] > summary { background: #463473; }
+.shop .nav-menu > summary { border: 2px solid #bfa7db; }
+
+/* Four transparent cutouts share the grid with the board. Only the board
+   contributes a minimum height, so wrapping never crops the controls. */
+.storefront {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr min(47%, 47rem) 1fr;
+  grid-template-rows: 1fr auto 1fr;
+  min-height: clamp(32rem, 42vw, 50rem);
+  overflow: clip;
+  background: #382542 url("/living-memory/shop/bg-desktop.webp") center / cover no-repeat;
+}
+.scenery {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+.top-left { grid-area: 1 / 1 / 3 / 2; top: -5%; left: -3%; background-image: url("/living-memory/shop/top-left.webp"); background-position: top left; }
+/* The plant shares the bicycle's ground line. Its base sits behind the basket. */
+.banana-tree {
+  grid-area: 1 / 3 / 4 / 4;
+  width: 172%;
+  right: -18%;
+  bottom: 7%;
+  background-image: url("/living-memory/shop/banana-tree.webp");
+  background-position: bottom right;
+}
+.bottom-left { grid-area: 2 / 1 / 4 / 2; bottom: -2%; left: -3%; background-image: url("/living-memory/shop/bottom-left.webp"); background-position: bottom left; }
+.bottom-right { grid-area: 2 / 3 / 4 / 4; bottom: -2%; right: -3%; background-image: url("/living-memory/shop/bottom-right.webp"); background-position: bottom right; }
+.board {
+  grid-area: 2 / 2;
+  position: relative;
+  padding: clamp(1.6rem, 3vw, 3.2rem) 5%;
+  margin-block: 3rem 4rem;
+  background: radial-gradient(ellipse at top, #383047, #211e30 80%);
+  border: 6px solid #88412b;
+  outline: 3px solid #49212a;
+  box-shadow: inset 0 0 0 2px #e29b59, inset 0 0 30px #100c2088, 0 9px #4c2324, 0 16px 22px #190e28a6;
+  color: var(--chalk);
+  text-align: center;
+  text-wrap: balance;
+}
+.board h1 { font-size: clamp(2rem, 4.1vw, 4rem); line-height: 1.08; }
+.board h1:lang(th) { font-size: clamp(1.8rem, 3.3vw, 3.6rem); line-height: 1.3; }
+.board h1::after {
+  content: "";
+  display: block;
+  width: 68%;
+  height: .4rem;
+  background: var(--gold);
+  margin: .4rem auto 1.1rem;
+  clip-path: polygon(0 48%, 28% 4%, 61% 0, 100% 30%, 97% 56%, 48% 68%, 2% 100%);
+}
+.board p { max-width: 41ch; margin: 0 auto; font-size: clamp(1rem, 1.35vw, 1.4rem); line-height: 1.48; }
+.shop-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+.shop-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .65rem 1.1rem;
+  min-height: 46px;
+  color: white;
+  font-weight: 650;
+  text-decoration: none;
+  background: #211833;
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px #a55342;
+}
+.shop-actions a:first-child { background: var(--violet); border-color: #e0c6ff; box-shadow: 0 4px #392064; }
+.shop-actions a:hover, .shop .site-nav .button:hover { background: #804ab1; }
+.shop svg { width: 1.15em; height: 1.15em; fill: currentColor; shape-rendering: crispEdges; flex-shrink: 0; }
+.counter {
+  width: min(80%, 76rem);
+  margin: -2rem auto 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: .85fr repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: stretch;
+}
+.counter h2 {
+  font-size: clamp(1.7rem, 2.8vw, 3rem);
+  line-height: 1.08;
+  text-shadow: 2px 3px #190d2a, 0 0 10px #140b23;
+  align-self: center;
+  text-align: center;
+  text-wrap: balance;
+}
+.counter article {
+  position: relative;
+  padding: 1.6rem 1.1rem 1.2rem;
+  background: #ffe5ba;
+  color: #341e39;
+  border: 3px solid #522b38;
+  box-shadow: inset 0 -5px #edb287, 0 5px #100d20;
+}
+.counter article::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 23px;
+  background: #e59646;
+  border: 2px solid #703336;
+  box-shadow: inset 0 4px #ffda81, 2px 2px #672d33;
+}
+.counter h3 { display: flex; align-items: center; gap: .5rem; font-size: 1.35rem; line-height: 1.25; }
+.counter svg { color: #943a49; }
+.counter p { line-height: 1.5; margin-top: .55rem; }
+.library-guide { width: min(92%, 56rem); margin: 4rem auto; }
+.library-guide h2 { color: var(--gold); margin-bottom: 1rem; font-size: 1.75rem; }
+.library-guide details { border-top: 1px solid #605175; padding: 0 0 1rem; }
+.library-guide summary { cursor: pointer; font-weight: 650; padding: 1.1rem 0 .4rem; }
+.library-guide p { max-width: 66ch; line-height: 1.65; margin: .75rem 0; }
+.library-guide a, .shop + .site-footer a { color: #ebd6ff; }
+.shop + .site-footer { border-color: #605175; background: #0e0f21; }
+
+@media (max-width: 64rem) {
+  .shop .site-header { position: relative; padding: .5rem 4%; gap: .8rem; background: #14132c; }
+  .shop .site-nav { display: none; }
+  .shop .nav-menu { display: block; }
+  .storefront { grid-template-columns: 1fr 60% 1fr; min-height: 31rem; }
+  .board { margin-block: 4rem; }
+  .board h1 { font-size: 4.6vw; }
+  .bottom-left, .bottom-right { width: 103%; }
+  .banana-tree { width: 175%; right: -19%; bottom: 5%; }
+  .counter { margin: 2rem auto 0; width: 92%; grid-template-columns: repeat(3, 1fr); }
+  .counter h2 { grid-column: 1 / -1; margin-bottom: .75rem; }
+  .library-guide { margin-block: 2.5rem; }
+}
+@media (max-width: 48rem) {
+  .storefront {
+    grid-template-columns: 5% 90% 5%;
+    grid-template-rows: clamp(6rem, 24vw, 10rem) auto clamp(9rem, 46vw, 21rem);
+    background-image: url("/living-memory/shop/bg-mobile.webp");
+  }
+  .scenery { grid-column: 1 / -1; }
+  .top-left { grid-row: 1; width: 42%; }
+  .banana-tree { grid-row: 3; width: 76%; right: -9%; bottom: 11%; }
+  .bottom-left { grid-row: 3; width: 56%; }
+  .bottom-right { grid-row: 3; width: 45%; }
+  .board { margin: 0; padding: 1.6rem .8rem; }
+  .board h1 { font-size: clamp(1.64rem, 7.9vw, 3rem); }
+  .board h1:lang(th) { font-size: clamp(1.55rem, 6.9vw, 2.25rem); }
+  .shop-actions { gap: .75rem; }
+  .shop-actions a { padding: .6rem .55rem; font-size: .92rem; }
+}
+@media (max-width: 44rem) {
+  .counter { grid-template-columns: 1fr; gap: 1.35rem; }
+  .shop .lme-mark__wordmark { font-size: .8rem; letter-spacing: .06em; }
+  .shop .lme-mark { gap: .45rem; }
+  .shop .lme-mark__icon { width: 30px; height: 30px; }
+}
+@media (max-width: 28rem) {
+  .shop-actions { display: grid; grid-template-columns: min(100%, 16rem); margin-top: 1rem; }
+}
+@media (max-width: 23rem) {
+  .shop .site-header { gap: .4rem; }
+  .shop .lme-mark__wordmark { font-size: .7rem; }
+  .board { padding-block: 1.15rem; }
+}
