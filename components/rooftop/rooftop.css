@@ -1,13 +1,12 @@
 /* Pixel scenery and atlas from lm-launcher 6be1e3d, Rooftop.svelte and digipet. */
 
 .rooftop {
-	--px: 4px;
+	--px: 3px;
 	/* The parapet: two pixel rows of stone along the roofline. Everything stands on it. */
 	--ground: calc(var(--px) * 2);
 	--c-stone: #6d7d9b;
 	--c-mortar: #4a5977;
-	/* Sky, top to bottom, and the one colour the body above the roof must match. */
-	--sky-top: #3a4f86;
+	/* The sky and the exposed page canvas share --sky-top. */
 	--sky-bottom: #8fb0dc;
 	--c-star: #e7effc;
 	--cloud-alpha: 0.55;
@@ -25,13 +24,11 @@
 	background: linear-gradient(var(--sky-top), var(--sky-bottom));
 }
 .rooftop[data-sky='day'] {
-	--sky-top: #6f9ad6;
 	--sky-bottom: #c5daf3;
 	--c-star: transparent;
 	--cloud-alpha: 0.85;
 }
 .rooftop[data-sky='night'] {
-	--sky-top: #080f17;
 	--sky-bottom: #2f4373;
 	--cloud-alpha: 0.12;
 }
@@ -456,7 +453,7 @@
 /* 48px logical cell. Feet occupy row 43; bottom 4px are transparent. */
 .digipet-track {
 	position: absolute;
-	inset: 0 10%;
+	inset: 0 10% var(--ground);
 	pointer-events: none;
 	z-index: 2;
 	overflow: visible;
@@ -505,12 +502,19 @@
 	}
 }
 
-/* Wide skyline and small screens share a single, stable strip. */
+html:has(.rooftop) {
+  --sky-top: #3a4f86;
+  --roof-height: 56px;
+  background-color: var(--sky-top);
+  scroll-padding-top: var(--roof-height);
+}
+html:has(.rooftop[data-sky="day"]) { --sky-top: #6f9ad6; }
+html:has(.rooftop[data-sky="night"]) { --sky-top: #080f17; }
 .rooftop {
   position: sticky;
   top: 0;
   z-index: 8;
-  height: clamp(90px, 10vw, 144px);
+  height: var(--roof-height);
   overflow: hidden;
   isolation: isolate;
 }
@@ -527,7 +531,7 @@
   position: absolute;
   top: 12%;
   left: 37%;
-  width: clamp(24px, 3vw, 42px);
+  width: 20px;
   aspect-ratio: 1;
   background: #fff6c5;
   clip-path: polygon(30% 0,70% 0,70% 10%,90% 10%,90% 30%,100% 30%,100% 70%,90% 70%,90% 90%,70% 90%,70% 100%,30% 100%,30% 90%,10% 90%,10% 70%,0 70%,0 30%,10% 30%,10% 10%,30% 10%);
@@ -554,47 +558,12 @@
 @media (prefers-reduced-motion: reduce) {
   .rooftop button { display: none; }
 }
-@media (max-width: 480px) {
-  .rooftop { --px: 3px; }
-}
-@media (max-height: 480px) {
-  .rooftop { position: relative; height: 80px; }
-}
-html:has(.rooftop) { scroll-padding-top: clamp(90px, 10vw, 144px); }
-body:has(.rooftop[data-sky="dusk"]) { --roof-paper: #ffe1c8; }
-body:has(.rooftop[data-sky="night"]) {
-  --roof-paper: #182e50;
-  background: #0c192e;
-  color: #e3edff;
-}
-body:has(.rooftop[data-sky="night"]) :is(.hero, .story-start, .library-faq, .story-more > summary, .site-footer) {
-  --ocean-950: #f4f8ff;
-  --ocean-800: #accfff;
-  --water-100: #1a3152;
-  --line: #56739a;
-  --ink: #e3edff;
-}
-body:has(.rooftop[data-sky="night"]) :is(.nav-menu__panel, .story-more > :not(summary, p)) {
-  color: #0a2540;
-  background-color: #f8fbfe;
-}
-body:has(.rooftop[data-sky="night"]) :is(.nav-menu__panel, .story-more > :not(summary, p)) {
-  --ocean-950: #0a2540;
-  --ocean-800: #1e4d7a;
-  --ink: #0a2540;
-}
-body:has(.rooftop[data-sky="night"]) :is(.hero, .story-start) .button--primary {
-  background: #294da7;
-  color: white;
-}
 
-body:has(.rooftop[data-sky="night"]) .site-footer {
-  background: #101f38;
-  --muted: #c3d3eb;
+@media (max-height: 480px) {
+  html:has(.rooftop) { scroll-padding-top: 0; }
+  .rooftop { position: relative; }
 }
 @media (min-width: 1000px) {
-  .rooftop .digipet-facing, .rooftop .resting {
-    scale: 2;
-    transform-origin: 50% calc(100% - 4px);
-  }
+  html:has(.rooftop) { --roof-height: 68px; }
+  .rooftop .orb { width: 24px; }
 }

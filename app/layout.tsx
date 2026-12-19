@@ -3,6 +3,8 @@ import { headers } from "next/headers";
 import { BASE_PATH } from "../lib/base-path";
 import {
   OG_IMAGE_ALT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_SIZE,
   SITE_DESCRIPTION,
   SITE_ORIGIN,
   SITE_TITLE,
@@ -58,7 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // A share card without a picture is the same as no card. When the request
   // carries no trustworthy host (constructed requests, odd proxies), fall back
   // to the frozen canonical origin rather than dropping the image.
-  const image = `${origin ?? SITE_ORIGIN}${BASE_PATH}/og.jpg`;
+  const image = `${origin ?? SITE_ORIGIN}${OG_IMAGE_PATH}`;
 
   return {
     title,
@@ -79,7 +81,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_US",
       url: canonicalHref,
       siteName: "Living Memory",
-      images: [{ url: image, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
+      images: [{ url: image, ...OG_IMAGE_SIZE, alt: OG_IMAGE_ALT }],
     },
     twitter: {
       card: "summary_large_image",

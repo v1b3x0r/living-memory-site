@@ -130,13 +130,13 @@ test("derives absolute social image URLs from the request host", async () => {
   assert.match(
     html,
     new RegExp(
-      `property="og:image"[^>]+https://preview\\.example\\.test${BASE_PATH}/og\\.jpg`,
+      `property="og:image"[^>]+https://preview\\.example\\.test${BASE_PATH}/og-living-memory-devices-20261219\\.jpg`,
     ),
   );
   assert.match(
     html,
     new RegExp(
-      `name="twitter:image"[^>]+https://preview\\.example\\.test${BASE_PATH}/og\\.jpg`,
+      `name="twitter:image"[^>]+https://preview\\.example\\.test${BASE_PATH}/og-living-memory-devices-20261219\\.jpg`,
     ),
   );
 });
@@ -168,15 +168,15 @@ test("both menus offer the same four choices and direct Launcher links", async (
   }
   assert.match(html, /<summary aria-label="Menu">/);
   assert.ok(html.includes('href="https://living-memory.app/th?from=viibe-th"'));
-  assert.match(html, /If someone took over your orchard tomorrow/);
-  assert.match(html, /Living Memory is an Intergenerational Memory System/);
+  assert.match(html, /Try with ChatGPT/);
   assert.match(html, /<title>Living Memory — Your Private Time Capsule Library<[/]title>/);
 });
 
 test("the landing page leaves technical tools and release publishing to Launcher", async () => {
   const html = await (await render()).text();
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
-  assert.equal((footer.match(/<a /g) || []).length, 5);
+  assert.equal((footer.match(/<a /g) || []).length, 6);
+  assert.ok(footer.includes('href="https://viibe.to/"'));
   assert.ok(footer.includes('living-memory.app/whats-new?from=viibe-footer'));
   assert.ok(footer.includes(BASE_PATH + '/keep/'));
   assert.doesNotMatch(html, /Developer setup|Connect an MCP|origin-trial|lobby\/explore|npmjs|SKILL\.md|llms\.txt|class="ticker"|>Docs<|>Explore<|ons_[0-9a-f]+/);
@@ -198,13 +198,15 @@ test("transaction pages omit public navigation and preserve both sign-in callbac
   }
 });
 
-test("distinguishes device storage, online expiry and visitor access", async () => {
+test("keeps browser storage and sharing guidance available without a sales pitch", async () => {
   const html = await (await render()).text();
+  assert.match(html, /Anyone using the same browser profile/);
+  assert.match(html, /การเข้าสู่ระบบไม่ได้อัปโหลด/);
+  assert.match(html, /ใครก็ตามที่มีลิงก์/);
   assert.match(html, /Signing in does not upload them/);
-  assert.match(html, /21 days of inactivity/);
   assert.match(html, /including later additions/);
   assert.ok(html.includes('href="https://living-memory.app/?from=viibe-library#my-capsules"'));
-  assert.ok(html.includes('href="https://living-memory.app/pricing?from=viibe-pricing"'));
+  assert.ok(html.includes('href="https://living-memory.app/pricing?from=viibe-nav"'));
   assert.doesNotMatch(html, /[$]9.month|Buy this when/);
 });
 
@@ -383,7 +385,12 @@ test("every shipped page carries its own share card and a canonical that does no
     // the landing card, so /known-issues advertised the landing page instead.
     assert.equal(meta("og:title"), page.title, `og:title on ${page.path}`);
     assert.ok((meta("og:description") ?? "").length > 40, `og:description on ${page.path}`);
-    assert.match(meta("og:image") ?? "", /\/og\.jpg$/, `og:image on ${page.path}`);
+    assert.match(meta("og:image") ?? "", /\/og-living-memory-devices-20261219\.jpg$/, `og:image on ${page.path}`);
+    assert.equal(meta("og:image:width"), "1536");
+    assert.equal(meta("og:image:height"), "802");
+    assert.match(meta("og:image:alt") ?? "", /Pixel art showing Living Memory/);
+    assert.equal(html.match(/name="twitter:image" content="([^"]+)"/)?.[1], meta("og:image"));
+    assert.equal(html.match(/name="twitter:image:alt" content="([^"]+)"/)?.[1], meta("og:image:alt"));
     assert.match(html, /name="twitter:card" content="summary_large_image"/);
 
     // Canonical and og:url are the frozen URL every registry hardcodes: one
@@ -498,22 +505,25 @@ test("policy pages date themselves to their latest substantive change", async ()
   }
 });
 
-test("answers storage, pricing and visitor questions in both languages", async () => {
+test("links to pricing in both languages without quoting fees or assuming intent", async () => {
   const html = await (await render()).text();
-  for (const text of ["฿1 per day per Capsule", "วันละ 1 บาทต่อใบ", "Pakkana", 'id="thai-guide"', "original photos", "/th?from=faq-online#my-capsules"]) {
-    assert.ok(html.includes(text), text);
+  for (const path of ["/pricing", "/th/pricing", "/chatgpt", "/th/chatgpt", "/th/desktop"]) {
+    assert.ok(html.includes("https://living-memory.app" + path + "?from="), path);
   }
+  assert.doesNotMatch(html, /When do I pay|฿|บาทต่อ|21 days|ก่อนเกษียณ|Before you retire|What would you like/);
 });
 
-test("Viibe explains who a Capsule helps and what online storage costs before the FAQ", async () => {
+test("offers localized entries and links even without a WebGL canvas", async () => {
   const html = await (await render()).text();
-  assert.match(html, /href="https:\/\/viibe.to\/"/);
-  assert.match(html, /href="#thai-guide"/);
-  for (const prompt of ["Before you retire", "When you sell your business", "In the family kitchen", "ก่อนเกษียณ", "ขายกิจการ", "กวนจนได้ที่"]) {
-    assert.ok(html.includes(prompt), prompt);
+  for (const text of ['id="thai-guide"', 'href="#thai-guide"', 'id="thai-help"', "Sample entries", "ตัวอย่างบันทึก", "เขียนบันทึก", "Write a memory", "original photos", "/th?from=viibe-library#my-capsules"]) {
+    assert.ok(html.includes(text), text);
   }
-  assert.doesNotMatch(html, /Extra time online|add time at|See extension options|เพิ่มเวลาออนไลน์|ต่ออายุแบบจ่ายครั้งเดียว/);
-  for (const price of ["Online storage costs ฿1 per day per Capsule", "ฝากเราดูแลแคปซูลออนไลน์ วันละ 1 บาทต่อใบ", "storing one Capsule for 30 days costs ฿30", "ฝาก 1 ใบ 30 วัน จ่าย 30 บาท"]) {
-    assert.ok(html.includes(price) && html.indexOf(price) < html.indexOf('id="faq"'));
+  assert.doesNotMatch(html, /<canvas/);
+  for (const corner of ["top-left", "banana-tree", "bottom-left", "bottom-right"]) {
+    assert.equal(html.split('class="scenery ' + corner + '"').length - 1, 2);
+    await readFile(new URL("../public/shop/" + corner + ".webp", import.meta.url));
+  }
+  for (const screen of ["desktop", "mobile"]) {
+    await readFile(new URL("../public/shop/bg-" + screen + ".webp", import.meta.url));
   }
 });

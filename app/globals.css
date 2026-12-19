@@ -358,43 +358,6 @@ main {
 
 /* ══ Hero ══════════════════════════════════════════════════════════════════ */
 
-.hero {
-  background: linear-gradient(var(--roof-paper, #e6f1fa), transparent);
-}
-.hero__inner {
-  width: var(--page);
-  margin: 0 auto;
-  padding-top: clamp(1rem, 2vw, 1.6rem);
-}
-.hero__copy {
-  display: grid;
-  gap: 1.25rem;
-  justify-items: center;
-  max-width: 50rem;
-  margin: auto;
-  padding-block: clamp(1rem, 3vw, 3rem);
-  text-align: center;
-}
-.hero__copy h1 { text-wrap: balance; }
-.hero__support {
-  max-width: 58ch;
-  margin: 0;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  line-height: 1.6;
-}
-.hero__cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 1.1rem;
-}
-.hero__cta .button--secondary {
-  background: #294da7;
-  color: white;
-  box-shadow: 0 4px #152955;
-}
-.hero__cta .button--secondary:hover { background: #203c83; }
 .client-mark {
   flex-shrink: 0;
   vertical-align: -0.15em;
@@ -412,14 +375,6 @@ main {
   flex-wrap: wrap;
   margin: 0.6rem 0;
 }
-
-.trust-row {
-  margin: 0;
-  color: var(--ocean-800);
-  font-size: 0.84rem;
-  font-weight: 550;
-}
-
 
 .step__note { color: var(--muted); line-height: 1.6; }
 .site-footer {
@@ -1339,24 +1294,3 @@ button.button:disabled {
 .feedback-box__opener:hover {
   color: var(--ink);
 }
-
-.story-start { padding-block: clamp(2rem, 5vw, 5rem); }
-.story-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-block: 2rem; }
-.story-paths article { display: flex; flex-direction: column; align-items: start; padding-top: 1.25rem; border-top: 2px solid var(--water-300); }
-#thai-guide { display: none; scroll-margin-top: 4rem; }
-#thai-guide:target, main:has(#thai-help:target) #thai-guide { display: block; margin-bottom: 3rem; font-size: 1.2rem; }
-#thai-guide ul { list-style: disc; padding-inline-start: 1.4em; }
-#thai-guide li { margin-block: .65rem; line-height: 1.7; }
-#thai-guide h2 { line-height: 1.4; text-wrap: balance; }
-#thai-help, .story-start h2 { scroll-margin-top: 4rem; }
-.viibe-home { color: inherit; text-decoration: underline; text-underline-offset: .25em; }
-.story-start h3 { font-size: 1.35rem; font-weight: 650; }
-.story-start p { margin: .75rem 0 1.25rem; line-height: 1.7; max-width: 72ch; }
-.story-note { background: var(--water-100); padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1rem; margin-block: 2rem; }
-.story-more { border-top: 1px solid var(--line); }
-.story-more summary { cursor: pointer; padding-block: 1.25rem; font-weight: 600; }
-
-.library-faq { padding-bottom: 2rem; }
-.library-faq h2 { margin-bottom: 1rem; }
-.library-faq p { max-width: 72ch; line-height: 1.75; margin: 0 0 1.25rem; }
-.library-faq a { color: var(--ocean-800); text-decoration: underline; text-underline-offset: .2em; }
