@@ -2,23 +2,30 @@
 
 import { useEffect, useRef } from "react";
 import { launcherUrl } from "../lib/launcher";
+import { BASE_PATH } from "../lib/base-path";
 import { LmeMark } from "./LmeMark";
-import type { Language } from "../content/landing-copy";
+import { CHATGPT_PLUGIN, type Language } from "../content/landing-copy";
 
 function Links({ lang }: { lang: Language }) {
   const th = lang === "th";
   const url = (path: string) => launcherUrl("viibe-nav", (th ? "/th" : "") + path);
   return (
     <>
-      <a href={url("/pricing")}>{th ? "ราคา" : "Pricing"}</a>
+      <a href={BASE_PATH + "/pricing/" + (th ? "#thai-guide" : "")}>{th ? "ราคา" : "Pricing"}</a>
       <a href={url("/about")}>{th ? "เกี่ยวกับเรา" : "About"}</a>
       <details className="using">
         <summary>{th ? "วิธีใช้" : "Using"}</summary>
         <div className="using-links">
-          <a href={url("/chatgpt")}>ChatGPT</a>
+          <a href={CHATGPT_PLUGIN}>ChatGPT</a>
           <a href={url("/desktop")}>Desktop App</a>
         </div>
       </details>
+      <a className="button remote-library" href={url("#my-capsules")}>
+        <svg aria-hidden="true" viewBox="0 0 16 16">
+          <path fillRule="evenodd" d="M5 1h6v2h2v4h2v8H1V7h2V3h2zm0 6h6V3H5zm2 2v4h2V9z" />
+        </svg>
+        {th ? "แคปซูลออนไลน์ของฉัน" : "Remote Library"}
+      </a>
       <a className="button button--primary" href={url("")}>{th ? "เปิดเว็บแอป" : "Launch Web App"}</a>
     </>
   );
@@ -54,7 +61,7 @@ export function SiteHeader({ lang }: { lang: Language }) {
 
   return (
     <header className="site-header" ref={header}>
-      <LmeMark href={th ? "#thai-guide" : "#main-content"} />
+      <LmeMark href={BASE_PATH + "/" + (th ? "#thai-guide" : "")} />
       <a className="lang-switch" lang={th ? "en" : "th"} href={th ? "#main-content" : "#thai-guide"}>
         {th ? "English" : "ภาษาไทย"}
       </a>
