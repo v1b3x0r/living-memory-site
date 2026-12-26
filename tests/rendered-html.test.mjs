@@ -151,24 +151,30 @@ test("rejects untrusted forwarded origins in social metadata", async () => {
   assert.doesNotMatch(html, /@attacker/i);
 });
 
-test("both menus offer the same four choices and direct Launcher links", async () => {
+test("both menus link directly to the Living Memory plugin", async () => {
   const html = await (await render()).text();
   const menus = [...html.matchAll(/<nav [^>]*aria-label="Site"[^>]*>([\s\S]*?)<\/nav>/g)];
   assert.equal(menus.length, 2);
   for (const [, menu] of menus) {
     assert.match(menu, /<details class="using"><summary>Using<\/summary>/);
     const links = [...menu.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
-    assert.deepEqual(links.map(([,url,label]) => [new URL(url).origin + new URL(url).pathname,label]), [
-      ["https://living-memory.app/pricing","Pricing"],
+    assert.deepEqual(links.map(([,url,label]) => [new URL(url, "https://viibe.to").href.split("?")[0],label]), [
+      ["https://viibe.to/living-memory/pricing/","Pricing"],
       ["https://living-memory.app/about","About"],
-      ["https://living-memory.app/chatgpt","ChatGPT"],
+      ["https://chatgpt.com/plugins/plugin_asdk_app_6ac348e8c89c8191a081cab81baadeba","ChatGPT"],
       ["https://living-memory.app/desktop","Desktop App"],
       ["https://living-memory.app/","Launch Web App"],
     ]);
   }
+  for (const [path, label] of [["/", "Remote Library"], ["/th", "แคปซูลออนไลน์ของฉัน"]]) {
+    const href = "https://living-memory.app" + path + "?from=viibe-nav#my-capsules";
+    assert.equal(html.split('href="' + href + '"').length - 1, 2);
+    assert.equal(html.split(label).length - 1, 2);
+  }
   assert.match(html, /<summary aria-label="Menu">/);
-  assert.ok(html.includes('href="https://living-memory.app/th?from=viibe-th"'));
-  assert.match(html, /Try with ChatGPT/);
+  assert.doesNotMatch(html, /https:\/\/living-memory\.app\/(th\/)?chatgpt/);
+  assert.equal((html.match(/href="https:\/\/chatgpt\.com\/plugins\/plugin_asdk_app_6ac348e8c89c8191a081cab81baadeba"/g) ?? []).length, 8);
+  assert.match(html, /Open in ChatGPT/);
   assert.match(html, /<title>Living Memory — Your Private Time Capsule Library<[/]title>/);
 });
 
@@ -206,7 +212,7 @@ test("keeps browser storage and sharing guidance available without a sales pitch
   assert.match(html, /Signing in does not upload them/);
   assert.match(html, /including later additions/);
   assert.ok(html.includes('href="https://living-memory.app/?from=viibe-library#my-capsules"'));
-  assert.ok(html.includes('href="https://living-memory.app/pricing?from=viibe-nav"'));
+  assert.ok(html.includes('href="/living-memory/pricing/"'));
   assert.doesNotMatch(html, /[$]9.month|Buy this when/);
 });
 
@@ -507,15 +513,16 @@ test("policy pages date themselves to their latest substantive change", async ()
 
 test("links to pricing in both languages without quoting fees or assuming intent", async () => {
   const html = await (await render()).text();
-  for (const path of ["/pricing", "/th/pricing", "/chatgpt", "/th/chatgpt", "/th/desktop"]) {
+  assert.ok(html.includes('href="/living-memory/pricing/#thai-guide"'));
+  for (const path of ["/th/desktop"]) {
     assert.ok(html.includes("https://living-memory.app" + path + "?from="), path);
   }
-  assert.doesNotMatch(html, /When do I pay|฿|บาทต่อ|21 days|ก่อนเกษียณ|Before you retire|What would you like/);
+  assert.doesNotMatch(html, /When do I pay|฿|บาทต่อ|ก่อนเกษียณ|Before you retire|What would you like/);
 });
 
 test("offers localized entries and links even without a WebGL canvas", async () => {
   const html = await (await render()).text();
-  for (const text of ['id="thai-guide"', 'href="#thai-guide"', 'id="thai-help"', "Sample entries", "ตัวอย่างบันทึก", "เขียนบันทึก", "Write a memory", "original photos", "/th?from=viibe-library#my-capsules"]) {
+  for (const text of ['id="thai-guide"', 'href="#thai-guide"', 'id="thai-help"', "where the pipes run.", "ท่อน้ำในสวน", "Copy prompt", "คัดลอกข้อความ", 'href="#th-pipes"', 'id="th-pipes"', "original photos", "/th?from=viibe-library#my-capsules"]) {
     assert.ok(html.includes(text), text);
   }
   assert.doesNotMatch(html, /<canvas/);
@@ -526,4 +533,21 @@ test("offers localized entries and links even without a WebGL canvas", async () 
   for (const screen of ["desktop", "mobile"]) {
     await readFile(new URL("../public/shop/bg-" + screen + ".webp", import.meta.url));
   }
+});
+
+test("pricing separates current terms and the simulated future lifecycle", async () => {
+  const html = await (await render({}, BASE_PATH + "/pricing/")).text();
+  for (const phrase of ["Available today", "Interactive preview", "365 days", "ชุบชีวิต", "ไม่มีการเรียกเก็บเงินจริง"]) assert.ok(html.includes(phrase),phrase);
+});
+
+test("the pipe tutorial links directly to the matching pricing preview", async () => {
+  const html = await (await render()).text();
+  assert.doesNotMatch(html, /Free online Capsules|แคปซูลออนไลน์ฟรี/i);
+  const links = [...html.matchAll(/<a class="pricing-preview" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  assert.equal(links.length, 2);
+  assert.equal(links[0][1], BASE_PATH + "/pricing/");
+  assert.match(links[0][2], /Try the pricing preview/);
+  assert.match(links[0][2], /Keep it active, extend its life, or revive it later\./);
+  assert.equal(links[1][1], BASE_PATH + "/pricing/#thai-guide");
+  assert.match(links[1][2], /แบบจำลอง.*ชุบชีวิต/);
 });
